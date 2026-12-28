@@ -1,7 +1,7 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-28T16:25:25.844Z",
-  "activeExam": "tce",
+  "updatedAt": "2026-12-28T22:21:03.924Z",
+  "activeExam": "bacen",
   "sharedTopics": {
     "lgpd-base": {
       "done": true,
@@ -37,6 +37,21 @@
       "done": true,
       "source": "bacen",
       "updatedAt": "2026-12-28T14:31:38.120Z"
+    },
+    "ingles-tecnico": {
+      "done": true,
+      "source": "bacen",
+      "updatedAt": "2026-12-28T22:21:01.915Z"
+    },
+    "gov-itil4": {
+      "done": true,
+      "source": "bacen",
+      "updatedAt": "2026-12-28T22:21:01.917Z"
+    },
+    "gov-tic-14133": {
+      "done": true,
+      "source": "bacen",
+      "updatedAt": "2026-12-28T22:21:01.917Z"
     }
   },
   "routineDate": "2026-12-10",
@@ -228,12 +243,14 @@
         "w1": false,
         "w2": false,
         "w3": false,
-        "h1": false,
+        "h1": true,
         "h2": false
       },
       "studiedOn": "",
-      "itemUpdatedAt": {},
-      "updatedAt": null
+      "itemUpdatedAt": {
+        "h1": "2026-12-28T22:21:01.917Z"
+      },
+      "updatedAt": "2026-12-28T22:21:01.917Z"
     },
     "dia-12": {
       "done": false,
@@ -246,12 +263,14 @@
         "w1": false,
         "w2": false,
         "w3": false,
-        "h1": false,
+        "h1": true,
         "h2": false
       },
       "studiedOn": "",
-      "itemUpdatedAt": {},
-      "updatedAt": null
+      "itemUpdatedAt": {
+        "h1": "2026-12-28T22:21:01.917Z"
+      },
+      "updatedAt": "2026-12-28T22:21:01.917Z"
     },
     "dia-13": {
       "done": false,
@@ -500,12 +519,14 @@
       "items": {
         "w1": false,
         "w2": false,
-        "h1": false,
+        "h1": true,
         "h2": false
       },
       "studiedOn": "",
-      "itemUpdatedAt": {},
-      "updatedAt": null
+      "itemUpdatedAt": {
+        "h1": "2026-12-28T22:21:01.916Z"
+      },
+      "updatedAt": "2026-12-28T22:21:01.916Z"
     },
     "dia-28": {
       "done": false,
@@ -974,7 +995,7 @@
           "w1": false,
           "w2": false,
           "w3": false,
-          "h1": false,
+          "h1": true,
           "h2": false
         },
         "questionsDone": "",
@@ -998,8 +1019,11 @@
         "questionsCorrect": "",
         "studiedOn": "",
         "notes": "",
-        "itemUpdatedAt": {},
-        "updatedAt": null
+        "itemUpdatedAt": {
+          "h1": "2026-12-28T22:21:01.917Z",
+          "h2": "2026-12-28T22:21:01.917Z"
+        },
+        "updatedAt": "2026-12-28T22:21:01.917Z"
       },
       "bacen-14": {
         "done": false,
@@ -1207,8 +1231,10 @@
         "questionsCorrect": "",
         "studiedOn": "",
         "notes": "",
-        "itemUpdatedAt": {},
-        "updatedAt": null
+        "itemUpdatedAt": {
+          "h1": "2026-12-28T22:21:01.916Z"
+        },
+        "updatedAt": "2026-12-28T22:21:01.916Z"
       },
       "bacen-26": {
         "done": false,
