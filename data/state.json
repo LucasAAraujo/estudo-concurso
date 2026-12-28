@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-28T22:21:57.074Z",
+  "updatedAt": "2026-12-28T23:42:48.095Z",
   "activeExam": "bacen",
   "sharedTopics": {
     "lgpd-base": {
@@ -52,6 +52,21 @@
       "done": true,
       "source": "bacen",
       "updatedAt": "2026-12-28T22:21:01.917Z"
+    },
+    "devops-k8s-cicd": {
+      "done": true,
+      "source": "bacen",
+      "updatedAt": "2026-12-28T23:42:48.081Z"
+    },
+    "dev-linguagens": {
+      "done": true,
+      "source": "bacen",
+      "updatedAt": "2026-12-28T23:42:48.082Z"
+    },
+    "gov-pmbok-digital": {
+      "done": true,
+      "source": "bacen",
+      "updatedAt": "2026-12-28T23:42:48.083Z"
     }
   },
   "routineDate": "2026-12-10",
@@ -255,7 +270,7 @@
     "dia-12": {
       "done": false,
       "workDone": false,
-      "homeDone": false,
+      "homeDone": true,
       "questionsDone": "",
       "questionsCorrect": "",
       "notes": "",
@@ -264,13 +279,14 @@
         "w2": false,
         "w3": false,
         "h1": true,
-        "h2": false
+        "h2": true
       },
       "studiedOn": "",
       "itemUpdatedAt": {
-        "h1": "2026-12-28T22:21:01.917Z"
+        "h1": "2026-12-28T22:21:01.917Z",
+        "h2": "2026-12-28T23:42:48.083Z"
       },
-      "updatedAt": "2026-12-28T22:21:01.917Z"
+      "updatedAt": "2026-12-28T23:42:48.083Z"
     },
     "dia-13": {
       "done": false,
@@ -362,7 +378,7 @@
     "dia-18": {
       "done": false,
       "workDone": false,
-      "homeDone": false,
+      "homeDone": true,
       "questionsDone": "",
       "questionsCorrect": "",
       "notes": "",
@@ -370,11 +386,13 @@
         "w1": false,
         "w2": false,
         "w3": false,
-        "h1": false
+        "h1": true
       },
       "studiedOn": "",
-      "itemUpdatedAt": {},
-      "updatedAt": null
+      "itemUpdatedAt": {
+        "h1": "2026-12-28T23:42:48.082Z"
+      },
+      "updatedAt": "2026-12-28T23:42:48.082Z"
     },
     "dia-19": {
       "done": false,
@@ -468,15 +486,16 @@
       "notes": "",
       "items": {
         "w1": false,
-        "w2": false,
+        "w2": true,
         "h1": true,
         "h2": false
       },
       "studiedOn": "",
       "itemUpdatedAt": {
+        "w2": "2026-12-28T23:42:48.082Z",
         "h1": "2026-12-28T14:31:38.120Z"
       },
-      "updatedAt": "2026-12-28T14:31:38.120Z"
+      "updatedAt": "2026-12-28T23:42:48.082Z"
     },
     "dia-25": {
       "done": false,
@@ -972,13 +991,13 @@
       "bacen-11": {
         "done": false,
         "workDone": false,
-        "homeDone": false,
+        "homeDone": true,
         "items": {
           "w1": false,
           "w2": false,
           "w3": false,
-          "h1": false,
-          "h2": false
+          "h1": true,
+          "h2": true
         },
         "questionsDone": "",
         "questionsCorrect": "",
@@ -1080,12 +1099,12 @@
       "bacen-17": {
         "done": false,
         "workDone": false,
-        "homeDone": false,
+        "homeDone": true,
         "items": {
           "w1": false,
           "w2": false,
           "w3": false,
-          "h1": false,
+          "h1": true,
           "h2": true
         },
         "questionsDone": "",
@@ -1111,9 +1130,9 @@
         "studiedOn": "",
         "notes": "",
         "itemUpdatedAt": {
-          "h1": "2026-12-28T14:31:38.120Z"
+          "h1": "2026-12-28T23:42:48.083Z"
         },
-        "updatedAt": "2026-12-28T14:31:38.120Z"
+        "updatedAt": "2026-12-28T23:42:48.083Z"
       },
       "bacen-19": {
         "done": false,
@@ -1166,13 +1185,13 @@
       "bacen-22": {
         "done": false,
         "workDone": false,
-        "homeDone": false,
+        "homeDone": true,
         "items": {
           "w1": false,
           "w2": false,
           "w3": false,
-          "h1": false,
-          "h2": false
+          "h1": true,
+          "h2": true
         },
         "questionsDone": "",
         "questionsCorrect": "",
@@ -1184,12 +1203,12 @@
       "bacen-23": {
         "done": false,
         "workDone": false,
-        "homeDone": false,
+        "homeDone": true,
         "items": {
           "w1": false,
           "w2": false,
-          "h1": false,
-          "h2": false,
+          "h1": true,
+          "h2": true,
           "w3": false
         },
         "questionsDone": "",
@@ -1223,7 +1242,7 @@
         "homeDone": true,
         "items": {
           "w1": false,
-          "w2": false,
+          "w2": true,
           "h1": true,
           "h2": true
         },
@@ -1232,9 +1251,10 @@
         "studiedOn": "",
         "notes": "",
         "itemUpdatedAt": {
-          "h1": "2026-12-28T22:21:01.916Z"
+          "h1": "2026-12-28T23:42:48.082Z",
+          "h2": "2026-12-28T23:42:48.082Z"
         },
-        "updatedAt": "2026-12-28T22:21:01.916Z"
+        "updatedAt": "2026-12-28T23:42:48.082Z"
       },
       "bacen-26": {
         "done": false,
