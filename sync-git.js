@@ -361,6 +361,35 @@ function hasAnyChangesToCommit() {
   return statusRes.ok && statusRes.stdout.length > 0;
 }
 
+function getHeadHash() {
+  const res = runGit(['rev-parse', 'HEAD']);
+  return res.ok ? res.stdout : null;
+}
+
+function getNonDataChanges() {
+  const statusRes = runGit(['status', '--porcelain']);
+  if (!statusRes.ok || !statusRes.stdout) return [];
+  return statusRes.stdout
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean)
+    .filter(line => {
+      const filePath = line.slice(3).replace(/^"|"$/g, '');
+      return filePath !== 'data/state.json' && filePath !== 'data/erros_do_dia.md' && !filePath.endsWith('.tmp');
+    });
+}
+
+function didCodeChangeBetween(hashA, hashB) {
+  if (!hashA || !hashB || hashA === hashB) return false;
+  const diffRes = runGit(['diff', '--name-only', hashA, hashB]);
+  if (!diffRes.ok || !diffRes.stdout) return false;
+  return diffRes.stdout
+    .split(/\r?\n/)
+    .map(s => s.trim())
+    .filter(Boolean)
+    .some(f => f !== 'data/state.json' && f !== 'data/erros_do_dia.md');
+}
+
 function pullAndMerge({ pushIfMerged = false } = {}) {
   const info = getRepoInfo();
   if (!info.enabled) {
@@ -368,6 +397,7 @@ function pullAndMerge({ pushIfMerged = false } = {}) {
       ok: true,
       skipped: true,
       reason: info.reason,
+      codeUpdated: false,
       message: info.reason === 'no-repo'
         ? 'Pasta ainda não conectada ao GitHub (modo local)'
         : 'Remote "origin" não configurado (modo local)'
@@ -375,6 +405,7 @@ function pullAndMerge({ pushIfMerged = false } = {}) {
   }
 
   const branch = info.branch;
+  const headBefore = getHeadHash();
   const localStateBefore = readState();
 
   const fetchRes = runGit(['fetch', 'origin', branch]);
@@ -388,6 +419,7 @@ function pullAndMerge({ pushIfMerged = false } = {}) {
         branch,
         remote: info.remote,
         pulled: false,
+        codeUpdated: false,
         message: 'Branch remota nova — pronto para o primeiro push'
       };
     }
@@ -395,6 +427,7 @@ function pullAndMerge({ pushIfMerged = false } = {}) {
       ok: false,
       branch,
       remote: info.remote,
+      codeUpdated: false,
       error: `Falha no git fetch: ${fetchRes.stderr}`
     };
   }
@@ -410,29 +443,61 @@ function pullAndMerge({ pushIfMerged = false } = {}) {
   }
 
   let pulled = false;
+  let stashedBackupNote = '';
+
   if (behindCount > 0) {
-    // Limpa alterações locais só em data/ (já temos localStateBefore em memória!) para puxar sem conflito
+    // Limpa alterações locais só em data/ (já temos localStateBefore salvo em memória!)
     runGit(['checkout', '--', 'data/state.json', 'data/erros_do_dia.md']);
-    const pullRes = runGit(['pull', '--rebase', '--autostash', 'origin', branch]);
-    if (!pullRes.ok) {
-      // Se mesmo assim o rebase travar em data/, aborta e usa merge pelo state
-      runGit(['rebase', '--abort']);
-      const resetRes = runGit(['pull', '--no-rebase', '-X', 'theirs', 'origin', branch]);
-      if (!resetRes.ok) {
-        // Restaura estado local para nunca perder nada
-        writeState(localStateBefore, { preserveUpdatedAt: true });
-        return {
-          ok: false,
-          branch,
-          remote: info.remote,
-          error: `Falha no git pull: ${pullRes.stderr}`
-        };
+
+    // Se houver alterações locais de código não commitadas, guarda em stash antes de puxar
+    const localCodeChanges = getNonDataChanges();
+    let createdStash = false;
+    if (localCodeChanges.length > 0) {
+      const stashName = `auto-sync-backup-${new Date().toISOString().replace(/[:.]/g, '-')}`;
+      const stashRes = runGit(['stash', 'push', '-u', '-m', stashName]);
+      if (stashRes.ok && !/no local changes to save/i.test(stashRes.stdout)) {
+        createdStash = true;
       }
     }
+
+    let pullRes = runGit(['pull', '--rebase', 'origin', branch]);
+    if (!pullRes.ok) {
+      // Se o rebase deu conflito, aborta e mescla priorizando a versão mais recente do GitHub
+      runGit(['rebase', '--abort']);
+      pullRes = runGit(['pull', '--no-rebase', '-X', 'theirs', '--no-edit', 'origin', branch]);
+      if (!pullRes.ok) {
+        runGit(['merge', '--abort']);
+        // Último recurso seguro: alinha código com origin/branch (o estado do usuário será mesclado em seguida)
+        const resetRes = runGit(['reset', '--hard', `origin/${branch}`]);
+        if (!resetRes.ok) {
+          writeState(localStateBefore, { preserveUpdatedAt: true });
+          return {
+            ok: false,
+            branch,
+            remote: info.remote,
+            codeUpdated: false,
+            error: `Falha no git pull: ${pullRes.stderr}`
+          };
+        }
+      }
+    }
+
+    // Reaplica edições locais de código se existiam no stash
+    if (createdStash) {
+      const popRes = runGit(['stash', 'pop']);
+      if (!popRes.ok) {
+        // Se deu conflito entre edição local antiga e versão nova do GitHub, mantém a do GitHub limpa
+        // e preserva as edições locais no git stash como backup seguro!
+        runGit(['reset', '--hard', 'HEAD']);
+        runGit(['clean', '-fd']);
+        stashedBackupNote = ' (versão do GitHub aplicada; conflito local salvo no git stash)';
+      }
+    }
+
     pulled = true;
   }
 
-  // Aplica merge inteligente por card/item se existe estado remoto
+  // Aplica merge inteligente por card/item se existe estado remoto (nunca perde progresso de nenhum PC!)
   let finalState = localStateBefore;
   if (remoteState) {
     finalState = mergeStates(localStateBefore, remoteState);
@@ -445,10 +510,24 @@ function pullAndMerge({ pushIfMerged = false } = {}) {
     writeState(localStateBefore, { preserveUpdatedAt: true });
   }
 
+  const headAfter = getHeadHash();
+  const codeUpdated = didCodeChangeBetween(headBefore, headAfter);
+
   let pushed = false;
   if (pushIfMerged && (hasAnyChangesToCommit() || aheadCount > 0)) {
-    const pushOut = commitAndPush('sync automático (dados e arquivos)');
+    const pushOut = commitAndPush('sync automático (código e dados)');
     if (pushOut.ok && pushOut.pushed) pushed = true;
+  }
+
+  const msgParts = [];
+  if (pulled) {
+    msgParts.push(codeUpdated ? 'Código e dados atualizados do GitHub!' : 'Progresso recebido do GitHub e mesclado!');
+  }
+  if (pushed) {
+    msgParts.push('Alterações locais enviadas ao GitHub!');
+  }
+  if (msgParts.length === 0) {
+    msgParts.push('Código e dados já estavam sincronizados com o GitHub');
   }
 
   return {
@@ -458,10 +537,9 @@ function pullAndMerge({ pushIfMerged = false } = {}) {
     remote: info.remote,
     pulled,
     pushed,
+    codeUpdated,
     state: readState(),
-    message: pulled
-      ? 'Atualizações recebidas do GitHub e mescladas!'
-      : 'Já estava atualizado com o GitHub'
+    message: msgParts.join(' ') + stashedBackupNote
   };
 }
 
@@ -521,18 +599,26 @@ function commitAndPush(actionSummary = 'progresso de estudos') {
       branch,
       remote: info.remote,
       pushed: false,
+      codeUpdated: !!pullRes.codeUpdated,
       state: readState(),
-      message: 'GitHub já está sincronizado'
+      message: pullRes.codeUpdated
+        ? 'Código e dados atualizados do GitHub!'
+        : 'GitHub já está sincronizado'
     };
   }
 
-  const pushRes = runGit(['push', '-u', 'origin', branch]);
+  let pushRes = runGit(['push', '-u', 'origin', branch]);
+  if (!pushRes.ok) {
+    // Tenta 1 retry automático caso o GitHub retorne erro transitório
+    pushRes = runGit(['push', '-u', 'origin', branch]);
+  }
   if (!pushRes.ok) {
     return {
       ok: false,
       branch,
       remote: info.remote,
       pushed: false,
+      codeUpdated: !!pullRes.codeUpdated,
       error: `Falha no git push: ${pushRes.stderr}`
     };
   }
@@ -543,8 +629,11 @@ function commitAndPush(actionSummary = 'progresso de estudos') {
     branch,
     remote: info.remote,
     pushed: true,
+    codeUpdated: !!pullRes.codeUpdated,
     state: readState(),
-    message: `Enviado ao GitHub (${branch})`
+    message: pullRes.codeUpdated
+      ? `Código atualizado e alterações enviadas ao GitHub (${branch})`
+      : `Enviado ao GitHub (${branch})`
   };
 }
 

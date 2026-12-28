@@ -341,6 +341,11 @@
       const data = await res.json();
       if (data.gitStatus) renderGitStatus(data.gitStatus);
       if (data.ok && data.state) {
+        if (data.codeUpdated) {
+          showToast('☁️ Nova versão do site recebida do GitHub! Recarregando...');
+          setTimeout(() => window.location.reload(), 900);
+          return;
+        }
         state = { ...state, ...data.state };
         ensureExamStore('tce');
         ensureExamStore('bacen');

@@ -112,6 +112,7 @@ function runGitSyncNow(summary) {
   return {
     ok: !!result.ok,
     pushed: !!result.pushed,
+    codeUpdated: !!result.codeUpdated,
     gitStatus: { ...gitStatus },
     state: readState()
   };
@@ -255,8 +256,43 @@ function flushBeforeExit() {
     autoPushTimer = null;
     console.log('\n[Git Sync] Enviando alterações pendentes antes de encerrar...');
     runGitSyncNow(pendingSummary);
+  } else if (gitStatus.enabled && hasAnyChangesToCommit()) {
+    console.log('\n[Git Sync] Enviando arquivos locais pendentes antes de encerrar...');
+    runGitSyncNow('alterações locais ao encerrar');
   }
   process.exit(0);
+}
+
+function startCodeAutoWatcher() {
+  if (!gitStatus.enabled) return;
+  const watchTargets = [
+    PUBLIC_DIR,
+    path.join(__dirname, 'server.js'),
+    path.join(__dirname, 'sync-git.js'),
+    path.join(__dirname, 'iniciar.bat')
+  ];
+  let watchDebounce = null;
+  const onFileEvent = (label, filename) => {
+    if (filename && (filename.endsWith('.tmp') || filename.startsWith('.git'))) return;
+    if (syncInFlight) return;
+    if (watchDebounce) clearTimeout(watchDebounce);
+    watchDebounce = setTimeout(() => {
+      watchDebounce = null;
+      if (syncInFlight) return;
+      if (hasAnyChangesToCommit()) {
+        console.log(`[Auto-Watch] Alteração detectada em ${filename || label} — agendando sync com GitHub...`);
+        scheduleAutoGitPush(`código atualizado (${filename || label})`);
+      }
+    }, 1200);
+  };
+
+  for (const target of watchTargets) {
+    try {
+      if (fs.existsSync(target)) {
+        fs.watch(target, { persistent: false }, (_evt, fname) => onFileEvent(path.basename(target), fname));
+      }
+    } catch (_) {}
+  }
 }
 
 process.on('SIGINT', flushBeforeExit);
@@ -282,4 +318,5 @@ server.listen(PORT, HOST, () => {
     console.log('[Git Sync] Alteracoes locais detectadas ao iniciar — enviando ao GitHub...');
     setTimeout(() => runGitSyncNow('arquivos locais atualizados'), 1500);
   }
+  startCodeAutoWatcher();
 });
