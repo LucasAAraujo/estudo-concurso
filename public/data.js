@@ -10,7 +10,7 @@ window.SCHEDULE_DATA = {
       '41 Blocos de Conteúdo + Estratégia de Prova',
       'TI alinhada aos 66 PDFs do Drive (Domine TI)',
       'Gerais mantidos no padrão FCC/TCE-GO',
-      'Sincronizado com BACEN (FGV)'
+      '21 Tópicos Sincronizados com BACEN Perfil 3 (FGV)'
     ],
     examDateIso: '2027-01-17',
     footerNote:
@@ -385,7 +385,6 @@ window.SCHEDULE_DATA = {
             {
               id: 'w1',
               html: '<strong>Bloco Manhã (2h30):</strong> Estudar <strong>Firewall</strong> + <strong>Desenvolvimento Seguro (OWASP)</strong> e resolver 30q Segurança (ISO, IAM/Zero Trust, Firewall/IDS/IPS, OWASP, DevSecOps).',
-              syncKey: 'seg-owasp-sec',
               driveRef: '06. Segurança > 02. Firewall + 10. Desenv. Seguro (OWASP) - Teoria.pdf'
             },
             { id: 'w2', html: '15q Port. FCC (Interpretação/Reescrita TCE-GO 2022)' }
@@ -394,10 +393,9 @@ window.SCHEDULE_DATA = {
             {
               id: 'h1',
               html: '<strong>Bloco Tarde (2h30) · Redes de Computadores (5q×2):</strong> <strong>DNS</strong> e <strong>VLAN</strong> (PDFs do Drive) + revisão enxuta de TCP/IP, OSI, IPv4/IPv6 (CIDR), DHCP, HTTP/2-3, TLS, VPN e Proxy.',
-              syncKey: 'redes-tcpip',
               driveRef: '12. Redes > 01. DNS + 03. VLAN - Teoria.pdf (+ resumo TCP/IP geral)'
             },
-            { id: 'h2', html: '25q Redes FCC para fixação imediata.', relatedSyncKey: 'redes-tcpip' }
+            { id: 'h2', html: '25q Redes FCC para fixação imediata.' }
           ]
         },
         {
@@ -419,7 +417,7 @@ window.SCHEDULE_DATA = {
           topicTitle: 'SO (Linux, Shell, Windows/AD/LDAP) + PDTI 2025–2026 & LC 205/2025',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '20q Redes FCC (DNS, VLAN, TCP/IP + erros Simulado 1)', relatedSyncKey: 'redes-tcpip' },
+            { id: 'w1', html: '20q Redes FCC (DNS, VLAN, TCP/IP + erros Simulado 1)' },
             { id: 'w2', html: '10q Mat/RLM FCC (Razão, Proporção, Div. Prop.)' },
             { id: 'w3', html: '10q Revisão D+7 (LGPD + CF 70–75)' }
           ],
@@ -427,7 +425,6 @@ window.SCHEDULE_DATA = {
             {
               id: 'h1',
               html: '<strong>Bloco 1 · Sistemas Operacionais: Linux e Comandos Shell</strong> (<code>chmod, chown, grep, ps, kill, tar, systemctl</code>), Processos/Memória + <strong>Windows, PowerShell, Active Directory e LDAP</strong>.',
-              syncKey: 'so-linux-win',
               noDrivePdf: true
             },
             { id: 'h2', html: '<strong>Bloco 2 ·</strong> <strong>PDTI 2025–2026 (OS 001/25)</strong> + <strong>LC Estadual nº 205/2025</strong>.' }
@@ -439,7 +436,7 @@ window.SCHEDULE_DATA = {
           topicTitle: 'Computação em Nuvem (Drive 13.02) + Constituição de Goiás (CE-GO)',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '30q Linux/Comandos/Windows/AD/LDAP (FCC)', relatedSyncKey: 'so-linux-win' },
+            { id: 'w1', html: '30q Linux/Comandos/Windows/AD/LDAP (FCC)' },
             { id: 'w2', html: '10q Port. FCC (Verbos: vozes, tempos, modos)' },
             { id: 'w3', html: '10q Revisão Erros' }
           ],
@@ -467,7 +464,6 @@ window.SCHEDULE_DATA = {
             {
               id: 'h1',
               html: '<strong>Bloco 1 · Governança de TI (4q×2): COBIT 2019</strong> (EDM vs APO/BAI/DSS/MEA, 7 componentes, fatores de desenho, cascata) + <strong>ISO/IEC 38500:2024</strong>.',
-              syncKey: 'gov-cobit-38500',
               noDrivePdf: true
             },
             { id: 'h2', html: '<strong>Bloco 2 · Lei Orgânica TCE-GO (Lei 16.168/07) pt. 1</strong> (competências, contas, parecer prévio).' }
@@ -479,7 +475,7 @@ window.SCHEDULE_DATA = {
           topicTitle: 'Governança: ITIL v4 (Drive 08.01) + Lei Orgânica TCE-GO (pt. 2)',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '25q COBIT 2019 e ISO 38500 (FCC/TCs)', relatedSyncKey: 'gov-cobit-38500' },
+            { id: 'w1', html: '25q COBIT 2019 e ISO 38500 (FCC/TCs)' },
             { id: 'w2', html: '10q Port. FCC (Concordância Verbal/Nominal)' },
             { id: 'w3', html: '10q Revisão D+7 (Segurança da Info)' }
           ],
@@ -487,7 +483,6 @@ window.SCHEDULE_DATA = {
             {
               id: 'h1',
               html: '<strong>Bloco 1 · Governança de TI: ITIL v4</strong> (SVS, 4 dimensões, 7 princípios, Cadeia de Valor, Catálogo, <strong>Incidentes vs Problemas vs Mudanças vs Configuração</strong>, Ativos, Continuidade).',
-              syncKey: 'gov-itil4',
               driveRef: '08. Governança de TI > 01. ITIL v4 - Teoria.pdf'
             },
             { id: 'h2', html: '<strong>Bloco 2 · Lei Orgânica TCE-GO (Lei 16.168/07) pt. 2</strong> (deliberações, recursos, sanções).' }
@@ -499,7 +494,7 @@ window.SCHEDULE_DATA = {
           topicTitle: 'Contratações TIC (14.133) + PMBOK 7 & Serviços Públicos Digitais (Drive 08.02 / 13.01)',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '25q ITIL v4 e Gestão de Serviços (FCC/TCs)', relatedSyncKey: 'gov-itil4' },
+            { id: 'w1', html: '25q ITIL v4 e Gestão de Serviços (FCC/TCs)' },
             { id: 'w2', html: '10q Lei Orgânica TCE-GO (TCE-GO 22/24)' },
             { id: 'w3', html: '10q Mat/RLM FCC (Problemas Lógicos/Dedução)' }
           ],
@@ -507,7 +502,6 @@ window.SCHEDULE_DATA = {
             {
               id: 'h1',
               html: '<strong>Bloco 1 · Contratações de TIC (Lei 14.133/21 aplicada a TIC):</strong> ETP, TR, matriz de riscos, técnica e preço, fiscalização, requisitos de SI.',
-              syncKey: 'gov-tic-14133',
               noDrivePdf: true
             },
             {
@@ -755,7 +749,6 @@ window.SCHEDULE_DATA = {
             {
               id: 'w1',
               html: '30q <em>Fast-Track Ágil</em> FCC: <strong>Scrum, Kanban e Extreme Programming (XP)</strong> + Requisitos (RF/RNF, Histórias, Casos de Uso).',
-              syncKey: 'engsw-agil-req',
               driveRef: '04. Metodologias Ágeis > 01. Scrum · 02. Kanban · 03. XP - Teoria.pdf'
             },
             { id: 'w2', html: '10q Port. FCC (Vozes + Concordância + Vírgula)' }
@@ -764,7 +757,6 @@ window.SCHEDULE_DATA = {
             {
               id: 'h1',
               html: '<strong>Bloco único · Arquitetura de Software, DDD & Eventos:</strong> <strong>Arquitetura de Software</strong> (Camadas/SOA/Microsserviços), <strong>Domain Driven Design (DDD)</strong>, <strong>Arquitetura Orientada a Eventos</strong>, SOLID e Design Patterns GoF.',
-              syncKey: 'engsw-arq-gof',
               driveRef: '07. Eng. de Software > 01. Arquitetura · 04. DDD · 05. Arq. Orientada a Eventos'
             }
           ]
