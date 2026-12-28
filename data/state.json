@@ -1,0 +1,1325 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26T18:44:19.625Z",
+  "activeExam": "tce",
+  "sharedTopics": {
+    "lgpd-base": {
+      "done": true,
+      "source": "tce",
+      "updatedAt": "2026-12-19T20:07:29.445Z"
+    },
+    "lgpd-avancado": {
+      "done": true,
+      "source": "tce",
+      "updatedAt": "2026-12-19T20:07:29.446Z"
+    },
+    "ia-llm-prompts": {
+      "done": true,
+      "source": "tce",
+      "updatedAt": "2026-12-19T20:07:29.446Z"
+    },
+    "ia-agentes-rag": {
+      "done": true,
+      "source": "tce",
+      "updatedAt": "2026-12-19T20:07:29.446Z"
+    },
+    "seg-cripto-pki": {
+      "done": true,
+      "source": "tce",
+      "updatedAt": "2026-12-19T20:07:29.447Z"
+    },
+    "seg-iso-iam-zt": {
+      "done": true,
+      "source": "tce",
+      "updatedAt": "2026-12-26T18:44:19.602Z"
+    }
+  },
+  "days": {
+    "dia-01": {
+      "done": true,
+      "workDone": true,
+      "homeDone": true,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": true,
+        "w2": true,
+        "h1": true,
+        "h2": true
+      },
+      "studiedOn": ""
+    },
+    "dia-02": {
+      "done": true,
+      "workDone": true,
+      "homeDone": true,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "h1": true,
+        "h2": true
+      },
+      "studiedOn": ""
+    },
+    "dia-03": {
+      "done": true,
+      "workDone": true,
+      "homeDone": true,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "h1": true,
+        "h2": true
+      },
+      "studiedOn": ""
+    },
+    "dia-04": {
+      "done": false,
+      "workDone": true,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "h1": true,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-05": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": true,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-06": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-07": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-08": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-09": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-10": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-11": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-12": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-13": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-14": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-15": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-16": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-17": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-18": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false
+      },
+      "studiedOn": ""
+    },
+    "dia-19": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "h1": false
+      },
+      "studiedOn": ""
+    },
+    "dia-20": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-21": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-22": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-23": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-24": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-25": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false
+      },
+      "studiedOn": ""
+    },
+    "dia-26": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "h1": false
+      },
+      "studiedOn": ""
+    },
+    "dia-27": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-28": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "h1": false
+      },
+      "studiedOn": ""
+    },
+    "dia-29": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-30": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-31": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-32": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-33": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-34": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-35": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "h1": false
+      },
+      "studiedOn": ""
+    },
+    "dia-36": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-37": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-38": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-39": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-40": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    },
+    "dia-41": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "h1": false
+      },
+      "studiedOn": ""
+    },
+    "prova": {
+      "done": false,
+      "workDone": false,
+      "homeDone": false,
+      "questionsDone": "",
+      "questionsCorrect": "",
+      "notes": "",
+      "items": {
+        "w1": false,
+        "w2": false,
+        "w3": false,
+        "h1": false,
+        "h2": false
+      },
+      "studiedOn": ""
+    }
+  },
+  "routineDate": "2026-12-10",
+  "routineChecks": {},
+  "errors": [],
+  "errorsRawNotes": "",
+  "simulados": {},
+  "estudosCaso": {},
+  "worstSubjects": [
+    "",
+    "",
+    ""
+  ],
+  "bacen": {
+    "days": {
+      "bacen-01": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": true
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-02": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": true
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-03": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-04": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-05": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-06": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-07": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-08": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": true,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-09": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": true,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-10": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-11": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-12": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-13": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-14": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-15": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-16": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-17": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": true
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-18": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": true,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-19": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "h1": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-20": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-21": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-22": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-23": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-24": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-25": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-26": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "h1": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-27": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-28": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "h1": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-29": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-30": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-31": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-32": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-33": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-34": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-35": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "h1": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-36": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-37": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-38": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-39": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-40": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-41": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "h1": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      },
+      "bacen-prova": {
+        "done": false,
+        "workDone": false,
+        "homeDone": false,
+        "items": {
+          "w1": false,
+          "w2": false,
+          "w3": false,
+          "h1": false,
+          "h2": false
+        },
+        "questionsDone": "",
+        "questionsCorrect": "",
+        "studiedOn": "",
+        "notes": ""
+      }
+    },
+    "routineChecks": {},
+    "errors": [],
+    "errorsRawNotes": "",
+    "simulados": {},
+    "estudosCaso": {},
+    "worstSubjects": [
+      "",
+      "",
+      ""
+    ]
+  }
+}

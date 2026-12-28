@@ -1,0 +1,9 @@
+{
+  "name": "cronograma-tce-go",
+  "version": "1.0.0",
+  "description": "Site local do Cronograma Diário de Reta Final — TCE-GO 2026/2027 (TI) com persistência em disco",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

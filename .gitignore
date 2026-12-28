@@ -1,0 +1,10 @@
+# Arquivos temporários e de sistema
+*.tmp
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Mantemos data/state.json e data/erros_do_dia.md versionados para sincronizar entre PCs!
+!data/state.json
+!data/erros_do_dia.md

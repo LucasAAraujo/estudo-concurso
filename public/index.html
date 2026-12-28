@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Estudos TI — TCE-GO (FCC) &amp; BACEN (FGV)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-tce">
+  <div class="app-shell">
+    <!-- Seletor Principal de Concurso (2 Páginas + Mapa de Sincronização) -->
+    <div class="exam-switcher-bar" role="navigation" aria-label="Alternar concurso">
+      <div class="exam-switcher-buttons">
+        <button class="exam-switch-btn active" data-exam="tce">
+          <span class="exam-switch-icon">🏛️</span>
+          <span class="exam-switch-info">
+            <strong>TCE-GO (FCC)</strong>
+            <small id="switch-tce-meta">0/42 blocos</small>
+          </span>
+        </button>
+
+        <button class="exam-switch-btn" data-exam="bacen">
+          <span class="exam-switch-icon">🏦</span>
+          <span class="exam-switch-info">
+            <strong>BACEN (FGV)</strong>
+            <small id="switch-bacen-meta">0/42 blocos</small>
+          </span>
+        </button>
+
+        <button class="exam-switch-btn sync-view-btn" data-exam="sync">
+          <span class="exam-switch-icon">🔗</span>
+          <span class="exam-switch-info">
+            <strong>TCE ⇄ BACEN</strong>
+            <small id="switch-sync-meta">0/29 em comum</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="status-pills-group">
+        <div id="save-status" class="save-status saved" title="Os dados são salvos automaticamente em data/state.json">
+          <span class="dot"></span>
+          <span id="save-status-text">Carregando...</span>
+        </div>
+        <div id="git-status-pill" class="save-status git-pill" title="Sincronização automática com GitHub">
+          <span class="dot"></span>
+          <span id="git-status-text">☁️ Verificando GitHub...</span>
+        </div>
+        <button id="btn-git-sync" type="button" class="btn-sync-now" title="Puxar atualizações de outro PC e enviar as suas agora">
+          🔄 Sincronizar
+        </button>
+      </div>
+    </div>
+
+    <!-- VISUALIZAÇÃO DE CONCURSO (TCE-GO ou BACEN) -->
+    <div id="exam-workspace">
+      <!-- Hero Header -->
+      <header class="hero">
+        <div class="hero-top">
+          <div>
+            <h1 id="hero-title">Cronograma por Conteúdo — TCE-GO 2026/2027 (TI)</h1>
+            <p id="hero-subtitle" class="hero-subtitle"></p>
+          </div>
+          <div class="hero-status-box">
+            <div id="countdown-pill" class="countdown-pill">📚 Carregando blocos...</div>
+            <div id="sync-banner-pill" class="sync-banner-pill">🔗 0/29 tópicos sincronizados entre TCE e BACEN</div>
+          </div>
+        </div>
+        <div id="hero-badges" class="hero-badges"></div>
+      </header>
+
+      <!-- Painel de Progresso Vivo -->
+      <section class="progress-strip" aria-label="Progresso geral">
+        <div class="progress-main">
+          <div class="progress-label-row">
+            <strong id="progress-title-label">Progresso por Conteúdo</strong>
+            <span id="progress-blocks-text">0 / 42 blocos concluídos (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="progress-metrics">
+          <div class="metric-mini">
+            <span class="metric-value" id="stat-subitems">0/0</span>
+            <span class="metric-label">Sub-blocos feitos</span>
+          </div>
+          <div class="metric-mini">
+            <span class="metric-value" id="stat-questions">0</span>
+            <span class="metric-label">Questões feitas</span>
+          </div>
+          <div class="metric-mini">
+            <span class="metric-value" id="stat-accuracy">—</span>
+            <span class="metric-label">Aproveitamento</span>
+          </div>
+          <div class="metric-mini">
+            <span class="metric-value" id="stat-simulados">0 / 5</span>
+            <span class="metric-label">Simulados</span>
+          </div>
+          <div class="metric-mini">
+            <span class="metric-value" id="stat-errors">0</span>
+            <span class="metric-label">Erros no caderno</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navegação por Abas -->
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="cronograma" role="tab" aria-selected="true">
+          📚 Cronograma por Blocos
+        </button>
+        <button class="tab-btn" data-tab="rotina" role="tab" aria-selected="false">
+          🕒 Rotina &amp; Regras
+        </button>
+        <button class="tab-btn" data-tab="erros" role="tab" aria-selected="false">
+          📝 Caderno de Erros <span class="tab-badge" id="tab-errors-count">0</span>
+        </button>
+        <button class="tab-btn" data-tab="simulados" role="tab" aria-selected="false">
+          🎯 Simulados &amp; Estudos de Caso
+        </button>
+      </nav>
+
+      <!-- ABA 1: CRONOGRAMA POR CONTEÚDO -->
+      <main id="tab-cronograma" class="tab-panel active">
+        <div class="toolbar">
+          <div class="phase-filters" id="phase-filters"></div>
+
+          <div class="toolbar-right">
+            <select id="status-filter" class="input-select" aria-label="Filtrar por status">
+              <option value="all">Todos os blocos</option>
+              <option value="pending">Pendentes</option>
+              <option value="in_progress">Em andamento</option>
+              <option value="done">Concluídos</option>
+              <option value="synced">Com tópicos sincronizados 🔗</option>
+            </select>
+            <input
+              type="search"
+              id="schedule-search"
+              class="input-text"
+              placeholder="Buscar conteúdo (ex: LGPD, COBIT, Economia)..."
+            />
+            <button id="btn-jump-next" class="btn-secondary" title="Rolar para o próximo bloco pendente na fila">
+              ▶ Próximo Bloco
+            </button>
+            <a
+              href="https://drive.google.com/drive/folders/1tK_KkyENu5S_0tM6EYRbMvS2wURqYvz3"
+              target="_blank"
+              rel="noopener"
+              class="btn-drive"
+              title="Abrir pasta Domine TI para concursos no Google Drive"
+            >
+              📁 Drive TI
+            </a>
+          </div>
+        </div>
+
+        <div id="phases-container"></div>
+      </main>
+
+      <!-- ABA 2: ROTINA & REGRAS -->
+      <section id="tab-rotina" class="tab-panel">
+        <div id="kpi-grid" class="kpi-grid"></div>
+
+        <div class="section-heading-row">
+          <h2 class="section-heading">1. Rotina Diária Hora a Hora — Modelo para Dias Úteis</h2>
+          <div class="routine-controls">
+            <span class="muted-small">Checklist de apoio do dia</span>
+            <button id="btn-reset-routine" class="btn-ghost">Limpar marcações</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table class="schedule-table routine-table">
+            <thead>
+              <tr>
+                <th class="col-check">✓</th>
+                <th class="col-time">Horário</th>
+                <th class="col-block">Bloco</th>
+                <th>O que fazer na prática (foco e meta)</th>
+              </tr>
+            </thead>
+            <tbody id="routine-tbody"></tbody>
+          </table>
+        </div>
+
+        <h2 class="section-heading">2. Blocos Estendidos &amp; Simulados + Regras de Ouro</h2>
+        <div class="two-col-grid">
+          <div class="info-card" id="saturday-card"></div>
+          <div class="info-card" id="sunday-card"></div>
+        </div>
+        <div class="golden-rules-box" id="golden-rules-box"></div>
+
+        <h2 class="section-heading">3. Cadernos no QConcursos &amp; Dupla Cobrança</h2>
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h3>Os 3 Cadernos Fixos no QConcursos</h3>
+            <ul id="qconcursos-list" class="clean-list"></ul>
+          </div>
+          <div class="info-card">
+            <h3>Dupla Cobrança (Estude 1x, Pontue 2x!)</h3>
+            <ul id="double-coverage-list" class="clean-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: CADERNO DE ERROS -->
+      <section id="tab-erros" class="tab-panel">
+        <div class="section-heading-row">
+          <div>
+            <h2 class="section-heading">Caderno de Erros — <span id="errors-exam-title">TCE-GO</span> (<code>erros_do_dia.md</code>)</h2>
+            <p class="muted-small">
+              Regra dos 60s no trabalho: errou ou chutou? Leia só o comentário mais curtido (30–60s), copie 1 linha aqui e siga.
+              Salvo automaticamente em <code>data/state.json</code> e espelhado em <code>data/erros_do_dia.md</code>.
+            </p>
+          </div>
+          <a href="/api/erros-md" class="btn-secondary" download="erros_do_dia.md">⬇ Baixar erros_do_dia.md</a>
+        </div>
+
+        <form id="error-form" class="error-form-card">
+          <div class="error-form-row">
+            <select id="error-day" class="input-select" aria-label="Bloco"></select>
+            <select id="error-subject" class="input-select" aria-label="Matéria"></select>
+          </div>
+          <div class="error-form-row">
+            <input
+              type="text"
+              id="error-text"
+              class="input-text flex-1"
+              placeholder="Digite a frase-chave do erro..."
+              required
+            />
+            <button type="submit" class="btn-primary">+ Adicionar Erro</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <select id="error-filter-subject" class="input-select">
+              <option value="all">Todas as matérias</option>
+            </select>
+            <input
+              type="search"
+              id="error-search"
+              class="input-text"
+              placeholder="Filtrar frases..."
+            />
+            <label class="inline-check">
+              <input type="checkbox" id="error-show-reviewed" checked />
+              Mostrar já revisados
+            </label>
+          </div>
+          <span id="errors-summary-text" class="muted-small">0 erros</span>
+        </div>
+
+        <div id="errors-list" class="errors-list"></div>
+
+        <div class="raw-notes-card">
+          <h3>Anotações Livres / Resumo Rápido (Markdown)</h3>
+          <p class="muted-small">Também é salvo automaticamente no arquivo <code>data/erros_do_dia.md</code>.</p>
+          <textarea
+            id="errors-raw-notes"
+            class="textarea-notes"
+            rows="7"
+            placeholder="Espaço livre para tabelas de decoreba, prazos, artigos, pegadinhas da banca..."
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ABA 4: SIMULADOS & ESTUDOS DE CASO -->
+      <section id="tab-simulados" class="tab-panel">
+        <div class="section-heading-row">
+          <div>
+            <h2 class="section-heading">5 Simulados + 4 Estudos de Caso (+ Inédito Final)</h2>
+            <p class="muted-small">Registre suas notas, tempos e o diagnóstico das 3 piores matérias para o Ataque Cirúrgico da Fase 3.</p>
+          </div>
+        </div>
+
+        <div class="diagnostic-card">
+          <h3>🎯 Diagnóstico Simulado 4 — Suas 3 Piores Matérias (&lt;65%) para Ataque Cirúrgico (Bloco 34)</h3>
+          <div class="worst-grid">
+            <input type="text" class="input-text worst-input" data-index="0" placeholder="1ª pior matéria (ex: COBIT 2019 — 55%)" />
+            <input type="text" class="input-text worst-input" data-index="1" placeholder="2ª pior matéria (ex: Macroeconomia — 60%)" />
+            <input type="text" class="input-text worst-input" data-index="2" placeholder="3ª pior matéria (ex: Redes IPv6/CIDR — 62%)" />
+          </div>
+        </div>
+
+        <div id="simulados-container" class="simulados-grid"></div>
+      </section>
+    </div>
+
+    <!-- VISUALIZAÇÃO 3: MAPA DE SINCRONIZAÇÃO TCE-GO ⇄ BACEN -->
+    <section id="sync-workspace" class="sync-workspace" style="display: none;">
+      <header class="hero hero-sync">
+        <div class="hero-top">
+          <div>
+            <h1>🔗 Mapa de Sincronização — TCE-GO (FCC) ⇄ BACEN (FGV)</h1>
+            <p class="hero-subtitle">
+              Tudo o que você estuda de teoria/conteúdo comum em um concurso é marcado automaticamente no outro.
+              As baterias de questões da banca (FCC vs FGV) permanecem separadas, com aviso de que a teoria já foi vista!
+            </p>
+          </div>
+          <div class="hero-status-box">
+            <div id="sync-hero-pill" class="countdown-pill">🔗 0 / 29 tópicos em comum concluídos</div>
+          </div>
+        </div>
+      </header>
+
+      <div id="sync-overview-cards" class="sync-overview-grid"></div>
+
+      <div class="two-col-grid" style="margin-bottom: 18px;">
+        <div class="info-card">
+          <h3>🏛️ Exclusivo TCE-GO (FCC)</h3>
+          <ul class="clean-list">
+            <li><strong>Português &amp; Mat/RLM FCC:</strong> gramática direta, vozes verbais, concordância, regência/crase, regra de três, razão/proporção.</li>
+            <li><strong>Legislação Estadual GO &amp; TCE-GO:</strong> CF arts. 70–75, CE-GO, Lei Orgânica 16.168/07, Regimento Interno 22/08, Lei 20.756/20, Lei 15.122/05, Código de Ética.</li>
+            <li><strong>Normativos TI TCE-GO:</strong> RA 17/2024 (PSI), RA 14/2025 (DTI), RN 13/2016 (CETI), RA 14/2024 (PGO), PDTI 2025–2026, LC 205/2025, RA 24/2024 (IA), RN 5/2024 (LGPD).</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>🏦 Exclusivo BACEN (FGV)</h3>
+          <ul class="clean-list">
+            <li><strong>Português FGV (25q):</strong> interpretação pesada, semântica, ambiguidade, tipologia textual e reescrita complexa.</li>
+            <li><strong>Economia &amp; SFN (10q):</strong> Micro/Macroeconomia, Contas Nacionais, Política Monetária/Cambial/Fiscal, Lei 4.595/64, LC 179/21 (Autonomia BC), Pix, Open Finance, Drex, PLD/FT.</li>
+            <li><strong>Lógica/Estatística FGV (10q) + Dir. Adm. Federal (5q):</strong> Probabilidade condicional, Bayes, Distribuições, Tabelas-Verdade FGV; Leis 8.112/90, 9.784/99, 8.429/92 e LAI.</li>
+            <li><strong>Extras TI BACEN/FGV:</strong> <strong>Res. CMN 4.893/2021</strong> (Cibersegurança SFN), Data Warehouse/OLAP/Data Lake, Governança de Dados (DMBOK), Mensageria (Kafka/RabbitMQ) e Auditoria GCIT.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-heading-row">
+        <h2 class="section-heading">29 Tópicos Compartilhados (Clique para atualizar nos 2 concursos ao mesmo tempo)</h2>
+        <input type="search" id="sync-search" class="input-text" placeholder="Filtrar tópico compartilhado..." />
+      </div>
+
+      <div id="sync-topics-container"></div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <p id="footer-note" class="footer-note"></p>
+      <div class="footer-actions">
+        <a id="btn-print-pdf" href="/print.html?exam=tce" target="_blank" class="btn-secondary">📄 Versão PDF (WhatsApp)</a>
+        <button id="btn-export-json" class="btn-ghost">⬇ Backup JSON</button>
+        <label class="btn-ghost file-label">
+          ⬆ Restaurar Backup
+          <input type="file" id="input-import-json" accept="application/json" hidden />
+        </label>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast de sincronização em tempo real -->
+  <div id="sync-toast" class="sync-toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="data-bacen.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
