@@ -9,6 +9,7 @@ const {
   writeState,
   generateErrorsMarkdown,
   getRepoInfo,
+  hasAnyChangesToCommit,
   commitAndPush
 } = require('./sync-git');
 
@@ -276,4 +277,9 @@ server.listen(PORT, HOST, () => {
   console.log('==============================================================');
   console.log('  Pressione Ctrl+C para encerrar (alterações pendentes são enviadas antes de fechar).');
   console.log('');
+
+  if (gitStatus.enabled && hasAnyChangesToCommit()) {
+    console.log('[Git Sync] Alteracoes locais detectadas ao iniciar — enviando ao GitHub...');
+    setTimeout(() => runGitSyncNow('arquivos locais atualizados'), 1500);
+  }
 });

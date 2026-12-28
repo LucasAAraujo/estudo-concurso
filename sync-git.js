@@ -356,8 +356,8 @@ function readRemoteState(branch) {
   }
 }
 
-function hasDataChangesToCommit() {
-  const statusRes = runGit(['status', '--porcelain', '--', 'data/state.json', 'data/erros_do_dia.md']);
+function hasAnyChangesToCommit() {
+  const statusRes = runGit(['status', '--porcelain']);
   return statusRes.ok && statusRes.stdout.length > 0;
 }
 
@@ -446,8 +446,8 @@ function pullAndMerge({ pushIfMerged = false } = {}) {
   }
 
   let pushed = false;
-  if (pushIfMerged && (hasDataChangesToCommit() || aheadCount > 0)) {
-    const pushOut = commitAndPush('sync automático (merge entre PCs)');
+  if (pushIfMerged && (hasAnyChangesToCommit() || aheadCount > 0)) {
+    const pushOut = commitAndPush('sync automático (dados e arquivos)');
     if (pushOut.ok && pushOut.pushed) pushed = true;
   }
 
@@ -493,9 +493,9 @@ function commitAndPush(actionSummary = 'progresso de estudos') {
     };
   }
 
-  const hasChanges = hasDataChangesToCommit();
+  const hasChanges = hasAnyChangesToCommit();
   if (hasChanges) {
-    const addRes = runGit(['add', 'data/state.json', 'data/erros_do_dia.md']);
+    const addRes = runGit(['add', '-A']);
     if (!addRes.ok) {
       return { ok: false, branch, remote: info.remote, pushed: false, error: addRes.stderr };
     }
@@ -504,7 +504,7 @@ function commitAndPush(actionSummary = 'progresso de estudos') {
     const safeSummary = String(actionSummary || 'atualização de card').replace(/[\r\n"]+/g, ' ').slice(0, 72);
     const msg = `sync: ${safeSummary} [${host}]`;
 
-    const commitRes = runGit(['commit', '-m', msg, '--', 'data/state.json', 'data/erros_do_dia.md']);
+    const commitRes = runGit(['commit', '-m', msg]);
     if (!commitRes.ok && !/nothing to commit/i.test(commitRes.stdout + commitRes.stderr)) {
       return { ok: false, branch, remote: info.remote, pushed: false, error: commitRes.stderr || commitRes.stdout };
     }
@@ -559,6 +559,7 @@ module.exports = {
   generateErrorsMarkdown,
   mergeStates,
   getRepoInfo,
+  hasAnyChangesToCommit,
   pullAndMerge,
   commitAndPush
 };
