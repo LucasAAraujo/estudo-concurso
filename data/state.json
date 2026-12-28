@@ -1,7 +1,7 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-28T14:31:38.142Z",
-  "activeExam": "bacen",
+  "updatedAt": "2026-12-28T16:25:14.284Z",
+  "activeExam": "sync",
   "sharedTopics": {
     "lgpd-base": {
       "done": true,
