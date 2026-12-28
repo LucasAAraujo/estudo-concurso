@@ -35,6 +35,9 @@
   let statusFilter = 'all';
   let searchQuery = '';
   let syncSearchQuery = '';
+  let raioxDisciplineFilter = 'all';
+  let raioxCurvaFilter = 'all';
+  let raioxSearchQuery = '';
   let openDrawers = new Set();
   let saveTimer = null;
   let toastTimer = null;
@@ -516,6 +519,14 @@
     const examWs = document.getElementById('exam-workspace');
     const syncWs = document.getElementById('sync-workspace');
     const printBtn = document.getElementById('btn-print-pdf');
+    const raioxBtn = document.getElementById('tab-btn-raiox');
+
+    if (raioxBtn) {
+      raioxBtn.style.display = activeExam === 'bacen' && window.BACEN_RAIOX_DATA ? 'inline-flex' : 'none';
+    }
+    if (activeExam !== 'bacen' && activeTab === 'raiox') {
+      switchTab('cronograma');
+    }
 
     if (activeExam === 'sync') {
       examWs.style.display = 'none';
@@ -602,6 +613,16 @@
         const checked = !!ds.items[it.id];
         const badges = [];
 
+        if (it.curva) {
+          const c = String(it.curva).toUpperCase();
+          const cLabel = c === 'A' ? '🔥 Curva A' : c === 'B' ? '⚡ Curva B' : '📌 Curva C';
+          badges.push(`<span class="curva-tag curva-${c.toLowerCase()}" title="Classificação auditada no Raio-X FGV (1.158 questões)">${cLabel}</span>`);
+        }
+
+        if (it.emergente) {
+          badges.push(`<span class="emergente-tag" title="Tópico emergente ou novidade explícita do Edital BCB 01/2026">✨ Emergente 2026</span>`);
+        }
+
         if (it.driveRef) {
           badges.push(
             `<a class="drive-tag" href="${driveUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Abrir pasta Domine TI no Google Drive">📁 Drive: ${escapeHtml(it.driveRef)}</a>`
@@ -627,6 +648,10 @@
           badges.push(`<span class="sync-tag theory-ready">✓ Teoria já vista — foco direto nas questões ${currentBank}!</span>`);
         }
 
+        const fgvTipHtml = it.fgvTip
+          ? `<span class="fgv-tip-line">🎯 <strong>Raio-X FGV:</strong> ${escapeHtml(it.fgvTip)}</span>`
+          : '';
+
         return `
           <label class="subitem-row ${checked ? 'checked' : ''}">
             <input
@@ -640,6 +665,7 @@
             <span class="subitem-body">
               <span class="subitem-text">${it.html}</span>
               ${badges.length ? `<span class="subitem-badges">${badges.join('')}</span>` : ''}
+              ${fgvTipHtml}
             </span>
           </label>
         `;
@@ -677,8 +703,8 @@
           const hay = [
             block.blockLabel,
             block.topicTitle,
-            ...(block.workItems || []).map(i => i.html),
-            ...(block.homeItems || []).map(i => i.html),
+            ...(block.workItems || []).map(i => `${i.html} ${i.fgvTip || ''}`),
+            ...(block.homeItems || []).map(i => `${i.html} ${i.fgvTip || ''}`),
             ds.notes,
             ds.studiedOn
           ]
@@ -1165,6 +1191,275 @@
       .join('');
   }
 
+  function renderRaioXTab() {
+    const root = document.getElementById('raiox-root');
+    if (!root) return;
+    const rx = window.BACEN_RAIOX_DATA;
+    if (activeExam !== 'bacen' || !rx) {
+      root.innerHTML = '';
+      return;
+    }
+
+    const meta = rx.metadata || {};
+    const dist = rx.distribuicao_tempo_sugerida || {};
+    const discs = [...(rx.disciplinas || [])].sort((a, b) => a.prioridade_geral - b.prioridade_geral);
+    const totalSubtopicos = discs.reduce((acc, d) => acc + (d.subtopicos || []).length, 0);
+    const semHistCount = discs.reduce(
+      (acc, d) => acc + (d.subtopicos || []).filter(s => s.origem_dado === 'SEM_HISTORICO_FGV').length,
+      0
+    );
+
+    const discOptions = [
+      '<option value="all">Todas as 12 disciplinas</option>',
+      ...discs.map(
+        d =>
+          `<option value="${escapeHtml(d.codigo)}" ${raioxDisciplineFilter === d.codigo ? 'selected' : ''}>#${d.prioridade_geral} ${escapeHtml(d.codigo)} · ${escapeHtml(d.nome)} (${d.total_questoes_auditadas}q · ${d.horas_sugeridas_4_meses}h)</option>`
+      )
+    ].join('');
+
+    const rankingRows = discs
+      .map(d => {
+        const isSelected = raioxDisciplineFilter === d.codigo;
+        const pctHoras = Math.round((d.horas_sugeridas_4_meses / (dist.total_horas_disponiveis_estimadas || 450)) * 100);
+        return `
+          <tr class="raiox-rank-row ${isSelected ? 'is-selected' : ''}" data-action="raiox-pick-disc" data-disc="${escapeHtml(d.codigo)}" title="Clique para filtrar os subtópicos de ${escapeHtml(d.codigo)}">
+            <td class="raiox-num"><strong>#${d.prioridade_geral}</strong></td>
+            <td><strong>${escapeHtml(d.codigo)}</strong> · ${escapeHtml(d.nome)}</td>
+            <td class="raiox-num">${d.peso_edital} pts</td>
+            <td class="raiox-num"><strong>${d.total_questoes_auditadas}q</strong></td>
+            <td class="raiox-num"><strong>${d.horas_sugeridas_4_meses}h</strong> <span class="muted-small">(${pctHoras}%)</span></td>
+          </tr>
+        `;
+      })
+      .join('');
+
+    const q = raioxSearchQuery.trim().toLowerCase();
+    const filteredDiscs = discs
+      .filter(d => raioxDisciplineFilter === 'all' || d.codigo === raioxDisciplineFilter)
+      .map(d => {
+        const subs = (d.subtopicos || []).filter(s => {
+          if (raioxCurvaFilter === 'A' && s.curva !== 'A') return false;
+          if (raioxCurvaFilter === 'B' && s.curva !== 'B') return false;
+          if (raioxCurvaFilter === 'C' && s.curva !== 'C') return false;
+          if (raioxCurvaFilter === 'emergente' && !s.topico_emergente_edital) return false;
+          if (raioxCurvaFilter === 'sem_historico' && s.origem_dado !== 'SEM_HISTORICO_FGV') return false;
+          if (q) {
+            const hay = `${d.codigo} ${d.nome} ${s.nome} ${s.como_fgv_cobra}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        return { ...d, subtopicos: subs };
+      })
+      .filter(d => d.subtopicos.length > 0);
+
+    const visibleSubCount = filteredDiscs.reduce((acc, d) => acc + d.subtopicos.length, 0);
+
+    const discCardsHtml =
+      filteredDiscs.length === 0
+        ? '<div class="empty-state">Nenhum subtópico encontrado com os filtros atuais.</div>'
+        : filteredDiscs
+            .map(d => {
+              const rows = d.subtopicos
+                .map(s => {
+                  const c = String(s.curva || 'C').toUpperCase();
+                  const cLabel = c === 'A' ? '🔥 Curva A' : c === 'B' ? '⚡ Curva B' : '📌 Curva C';
+                  const emergBadge = s.topico_emergente_edital
+                    ? '<span class="emergente-tag">✨ Emergente</span>'
+                    : '';
+                  const semHistBadge =
+                    s.origem_dado === 'SEM_HISTORICO_FGV'
+                      ? '<span class="raiox-nohist-tag">Sem histórico FGV</span>'
+                      : '';
+                  const pctBar = Math.min(100, Math.round(Number(s.pct_disciplina) || 0));
+
+                  return `
+                    <div class="raiox-sub-row">
+                      <div class="raiox-sub-top">
+                        <div class="raiox-sub-title">
+                          <span class="curva-tag curva-${c.toLowerCase()}">${cLabel}</span>
+                          <strong>${escapeHtml(s.nome)}</strong>
+                          ${emergBadge}
+                          ${semHistBadge}
+                        </div>
+                        <div class="raiox-sub-stats">
+                          <span class="raiox-q-chip">${s.questoes_auditadas}q</span>
+                          <span class="raiox-pct-chip">${Number(s.pct_disciplina || 0).toFixed(1)}%</span>
+                        </div>
+                      </div>
+                      <div class="raiox-bar-track"><div class="raiox-bar-fill curva-${c.toLowerCase()}" style="width:${pctBar}%"></div></div>
+                      <div class="raiox-fgv-how">🎯 <strong>Como a FGV cobra:</strong> ${escapeHtml(s.como_fgv_cobra)}</div>
+                    </div>
+                  `;
+                })
+                .join('');
+
+              return `
+                <article class="raiox-disc-card">
+                  <div class="raiox-disc-header">
+                    <div>
+                      <span class="raiox-prio-pill">Prioridade #${d.prioridade_geral}</span>
+                      <strong>${escapeHtml(d.codigo)} · ${escapeHtml(d.nome)}</strong>
+                    </div>
+                    <div class="raiox-disc-meta">
+                      <span>Peso ${d.peso_edital} pts</span>
+                      <span>${d.total_questoes_auditadas}q auditadas</span>
+                      <span><strong>${d.horas_sugeridas_4_meses}h</strong> sugeridas</span>
+                    </div>
+                  </div>
+                  <div class="raiox-sub-list">${rows}</div>
+                </article>
+              `;
+            })
+            .join('');
+
+    const apostasHtml = (rx.apostas_discursiva || [])
+      .map(
+        a => `
+        <article class="raiox-bet-card">
+          <div class="raiox-bet-top">
+            <span class="raiox-bet-rank">Aposta #${a.rank}</span>
+            <div class="raiox-bet-discs">
+              ${(a.disciplinas || []).map(c => `<span class="meta-chip subject">${escapeHtml(c)}</span>`).join('')}
+            </div>
+          </div>
+          <h4>${escapeHtml(a.tema)}</h4>
+          <p>${escapeHtml(a.justificativa)}</p>
+        </article>
+      `
+      )
+      .join('');
+
+    const provasRows = (meta.provas || [])
+      .map(
+        (p, idx) => `
+        <tr>
+          <td class="raiox-num">${idx + 1}</td>
+          <td><strong>${escapeHtml(p.orgao)}</strong></td>
+          <td class="raiox-num">${p.ano}</td>
+          <td>${escapeHtml(p.cargo)}</td>
+          <td class="raiox-num"><strong>${p.questoes}q</strong></td>
+        </tr>
+      `
+      )
+      .join('');
+
+    root.innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">${(meta.total_questoes_auditadas || 1158).toLocaleString('pt-BR')}q</div>
+          <div class="kpi-label">Questões reais FGV auditadas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">${meta.total_provas_auditadas || 27} provas</div>
+          <div class="kpi-label">Cadernos oficiais (${escapeHtml(meta.periodo_base || '2022–2026')})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">${dist.total_horas_disponiveis_estimadas || 450}h</div>
+          <div class="kpi-label">${dist.percentual_especificas || 68}% Esp · ${dist.percentual_gerais || 22}% Ger · ${dist.percentual_discursiva_simulados || 10}% Disc</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">${totalSubtopicos} tópicos</div>
+          <div class="kpi-label">Classificados em Curva A / B / C</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">${semHistCount} inéditos</div>
+          <div class="kpi-label">Sem histórico FGV (Edital 2026)</div>
+        </div>
+      </div>
+
+      <h2 class="section-heading">1. Onde Concentrar as 450h — Ranking de Prioridade (Base Dev descontada)</h2>
+      <p class="muted-small" style="margin-bottom:10px;">
+        Clique em qualquer disciplina para filtrar seus subtópicos e pegadinhas FGV logo abaixo. Os 45h restantes (10%) são dedicados à Prova Discursiva e Simulados.
+      </p>
+      <div class="table-card">
+        <table class="schedule-table raiox-table">
+          <thead>
+            <tr>
+              <th style="width:76px;">Prior.</th>
+              <th>Disciplina</th>
+              <th style="width:90px;">Peso</th>
+              <th style="width:120px;">Auditadas</th>
+              <th style="width:130px;">Horas (4 meses)</th>
+            </tr>
+          </thead>
+          <tbody>${rankingRows}</tbody>
+        </table>
+      </div>
+
+      <div class="section-heading-row">
+        <div>
+          <h2 class="section-heading">2. Raio-X por Subtópico (${visibleSubCount} de ${totalSubtopicos} exibidos)</h2>
+          <p class="muted-small">Percentuais valem dentro de cada disciplina. Tópicos emergentes seguem estimativa editorial do Edital 01/2026.</p>
+        </div>
+      </div>
+
+      <div class="toolbar raiox-toolbar">
+        <div class="phase-filters">
+          <button type="button" class="pill-btn ${raioxCurvaFilter === 'all' ? 'active' : ''}" data-action="raiox-curva" data-curva="all">Todas</button>
+          <button type="button" class="pill-btn ${raioxCurvaFilter === 'A' ? 'active' : ''}" data-action="raiox-curva" data-curva="A">🔥 Curva A</button>
+          <button type="button" class="pill-btn ${raioxCurvaFilter === 'B' ? 'active' : ''}" data-action="raiox-curva" data-curva="B">⚡ Curva B</button>
+          <button type="button" class="pill-btn ${raioxCurvaFilter === 'C' ? 'active' : ''}" data-action="raiox-curva" data-curva="C">📌 Curva C</button>
+          <button type="button" class="pill-btn ${raioxCurvaFilter === 'emergente' ? 'active' : ''}" data-action="raiox-curva" data-curva="emergente">✨ Emergentes</button>
+          <button type="button" class="pill-btn ${raioxCurvaFilter === 'sem_historico' ? 'active' : ''}" data-action="raiox-curva" data-curva="sem_historico">🆕 Sem Histórico FGV</button>
+        </div>
+        <div class="toolbar-right">
+          <select id="raiox-disc-select" class="input-select" aria-label="Filtrar disciplina">${discOptions}</select>
+          <input type="search" id="raiox-search-input" class="input-text" value="${escapeHtml(raioxSearchQuery)}" placeholder="Buscar subtópico ou pegadinha FGV..." />
+        </div>
+      </div>
+
+      <div class="raiox-discs-list">${discCardsHtml}</div>
+
+      <h2 class="section-heading" style="margin-top:24px;">3. Top 8 Apostas Auditadas para a Prova Discursiva (2 × 20 pts = 40 pts)</h2>
+      <p class="muted-small" style="margin-bottom:12px;">
+        Todas as 8 apostas estão distribuídas nos Simulados 1 a 4 do cronograma para treino manuscrito de 30 linhas. Reserva: Gestão de Projetos (EAP/Caminho Crítico · MPES 2026) e BSC/OKR/KPI (TCE-PE).
+      </p>
+      <div class="raiox-bets-grid">${apostasHtml}</div>
+
+      <details class="raiox-cadernos-details">
+        <summary>📚 Ver os ${meta.total_provas_auditadas || 27} cadernos oficiais FGV auditados (${meta.total_questoes_auditadas || 1158} questões reais)</summary>
+        <div class="table-card" style="margin-top:10px; margin-bottom:0;">
+          <table class="schedule-table raiox-table">
+            <thead>
+              <tr>
+                <th style="width:48px;">#</th>
+                <th style="width:120px;">Órgão</th>
+                <th style="width:70px;">Ano</th>
+                <th>Cargo / Caderno FGV</th>
+                <th style="width:95px;">Questões</th>
+              </tr>
+            </thead>
+            <tbody>${provasRows}</tbody>
+          </table>
+        </div>
+      </details>
+    `;
+
+    const selEl = document.getElementById('raiox-disc-select');
+    if (selEl) {
+      selEl.addEventListener('change', e => {
+        raioxDisciplineFilter = e.target.value;
+        renderRaioXTab();
+      });
+    }
+    const inpEl = document.getElementById('raiox-search-input');
+    if (inpEl) {
+      inpEl.addEventListener('input', e => {
+        raioxSearchQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        renderRaioXTab();
+        const nextInp = document.getElementById('raiox-search-input');
+        if (nextInp) {
+          nextInp.focus();
+          try {
+            nextInp.setSelectionRange(pos, pos);
+          } catch (_) {}
+        }
+      });
+    }
+  }
+
   function renderSyncView() {
     if (activeExam !== 'sync') return;
     const tceSum = getExamSummary('tce');
@@ -1638,6 +1933,27 @@
       }
     });
 
+    // Interações na Aba Raio-X FGV
+    const raioxRoot = document.getElementById('raiox-root');
+    if (raioxRoot) {
+      raioxRoot.addEventListener('click', e => {
+        const curvaBtn = e.target.closest('[data-action="raiox-curva"]');
+        if (curvaBtn) {
+          raioxCurvaFilter = curvaBtn.dataset.curva;
+          renderRaioXTab();
+          return;
+        }
+        const rankRow = e.target.closest('[data-action="raiox-pick-disc"]');
+        if (rankRow) {
+          const code = rankRow.dataset.disc;
+          raioxDisciplineFilter = raioxDisciplineFilter === code ? 'all' : code;
+          renderRaioXTab();
+          const listEl = raioxRoot.querySelector('.raiox-toolbar');
+          if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
     // Export / Import Backup
     document.getElementById('btn-export-json').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -1684,6 +2000,7 @@
       renderRoutineTab();
       renderErrorsTab();
       renderSimuladosTab();
+      renderRaioXTab();
     }
   }
 

@@ -62,7 +62,7 @@
           </div>
           <div class="hero-status-box">
             <div id="countdown-pill" class="countdown-pill">📚 Carregando blocos...</div>
-            <div id="sync-banner-pill" class="sync-banner-pill">🔗 0/29 tópicos sincronizados entre TCE e BACEN</div>
+            <div id="sync-banner-pill" class="sync-banner-pill">🔗 0/21 tópicos sincronizados entre TCE e BACEN</div>
           </div>
         </div>
         <div id="hero-badges" class="hero-badges"></div>
@@ -116,6 +116,9 @@
         </button>
         <button class="tab-btn" data-tab="simulados" role="tab" aria-selected="false">
           🎯 Simulados &amp; Estudos de Caso
+        </button>
+        <button id="tab-btn-raiox" class="tab-btn tab-btn-raiox" data-tab="raiox" role="tab" aria-selected="false" style="display: none;">
+          📊 Raio-X FGV <span class="tab-badge">1.158q</span>
         </button>
       </nav>
 
@@ -285,6 +288,11 @@
 
         <div id="simulados-container" class="simulados-grid"></div>
       </section>
+
+      <!-- ABA 5: RAIO-X FGV AUDITADO (1.158 QUESTÕES · EXCLUSIVO BACEN) -->
+      <section id="tab-raiox" class="tab-panel">
+        <div id="raiox-root"></div>
+      </section>
     </div>
 
     <!-- VISUALIZAÇÃO 3: MAPA DE SINCRONIZAÇÃO TCE-GO ⇄ BACEN -->
@@ -299,7 +307,7 @@
             </p>
           </div>
           <div class="hero-status-box">
-            <div id="sync-hero-pill" class="countdown-pill">🔗 0 / 29 tópicos em comum concluídos</div>
+            <div id="sync-hero-pill" class="countdown-pill">🔗 0 / 21 tópicos em comum concluídos</div>
           </div>
         </div>
       </header>
@@ -352,6 +360,7 @@
 
   <script src="data.js"></script>
   <script src="data-bacen.js"></script>
+  <script src="data-raiox-bacen.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

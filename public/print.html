@@ -540,6 +540,12 @@
                 items
                   .map(it => {
                     const chk = isItemChecked(b, it.id, group, it.syncKey);
+                    const curvaBadge = it.curva
+                      ? `<span style="font-size:6.5pt;font-weight:800;padding:0.5px 4px;border-radius:3px;margin-right:4px;background:${it.curva === 'A' ? '#fee2e2;color:#b91c1c' : it.curva === 'B' ? '#fef3c7;color:#92400e' : '#f1f5f9;color:#475569'};">Curva ${esc(it.curva)}</span>`
+                      : '';
+                    const fgvHint = it.fgvTip
+                      ? `<div style="font-size:6.7pt;color:#92400e;margin-top:1px;">🎯 FGV: ${esc(it.fgvTip)}</div>`
+                      : '';
                     const driveHint = it.driveRef
                       ? `<div style="font-size:6.8pt;color:#0369a1;margin-top:1px;">📁 Drive: ${esc(it.driveRef)}</div>`
                       : it.noDrivePdf
@@ -548,7 +554,7 @@
                     return `
                       <div class="item-line ${chk ? 'checked' : ''}">
                         <span class="chk-box">${chk ? '☑' : '☐'}</span>
-                        <span>${it.html}${driveHint}</span>
+                        <span>${curvaBadge}${it.html}${fgvHint}${driveHint}</span>
                       </div>
                     `;
                   })
