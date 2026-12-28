@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 4,
   "updatedAt": "2026-12-26T18:44:19.625Z",
   "activeExam": "tce",
   "sharedTopics": {
@@ -34,6 +34,7 @@
       "updatedAt": "2026-12-26T18:44:19.602Z"
     }
   },
+  "routineDate": "2026-12-10",
   "days": {
     "dia-01": {
       "done": true,
@@ -48,7 +49,9 @@
         "h1": true,
         "h2": true
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-02": {
       "done": true,
@@ -64,7 +67,9 @@
         "h1": true,
         "h2": true
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-03": {
       "done": true,
@@ -80,7 +85,9 @@
         "h1": true,
         "h2": true
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-04": {
       "done": false,
@@ -96,7 +103,9 @@
         "h1": true,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-05": {
       "done": false,
@@ -112,7 +121,9 @@
         "h1": true,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-06": {
       "done": false,
@@ -127,7 +138,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-07": {
       "done": false,
@@ -141,7 +154,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-08": {
       "done": false,
@@ -157,7 +172,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-09": {
       "done": false,
@@ -173,7 +190,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-10": {
       "done": false,
@@ -189,7 +208,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-11": {
       "done": false,
@@ -205,7 +226,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-12": {
       "done": false,
@@ -221,7 +244,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-13": {
       "done": false,
@@ -236,7 +261,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-14": {
       "done": false,
@@ -250,7 +277,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-15": {
       "done": false,
@@ -266,7 +295,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-16": {
       "done": false,
@@ -282,7 +313,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-17": {
       "done": false,
@@ -298,7 +331,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-18": {
       "done": false,
@@ -313,7 +348,9 @@
         "w3": false,
         "h1": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-19": {
       "done": false,
@@ -326,7 +363,9 @@
         "w1": false,
         "h1": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-20": {
       "done": false,
@@ -341,7 +380,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-21": {
       "done": false,
@@ -355,7 +396,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-22": {
       "done": false,
@@ -370,7 +413,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-23": {
       "done": false,
@@ -386,7 +431,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-24": {
       "done": false,
@@ -401,7 +448,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-25": {
       "done": false,
@@ -415,7 +464,9 @@
         "w2": false,
         "h1": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-26": {
       "done": false,
@@ -428,7 +479,9 @@
         "w1": false,
         "h1": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-27": {
       "done": false,
@@ -443,7 +496,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-28": {
       "done": false,
@@ -456,7 +511,9 @@
         "w1": false,
         "h1": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-29": {
       "done": false,
@@ -471,7 +528,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-30": {
       "done": false,
@@ -486,7 +545,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-31": {
       "done": false,
@@ -501,7 +562,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-32": {
       "done": false,
@@ -516,7 +579,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-33": {
       "done": false,
@@ -531,7 +596,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-34": {
       "done": false,
@@ -546,7 +613,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-35": {
       "done": false,
@@ -559,7 +628,9 @@
         "w1": false,
         "h1": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-36": {
       "done": false,
@@ -574,7 +645,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-37": {
       "done": false,
@@ -589,7 +662,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-38": {
       "done": false,
@@ -604,7 +679,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-39": {
       "done": false,
@@ -619,7 +696,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-40": {
       "done": false,
@@ -633,7 +712,9 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "dia-41": {
       "done": false,
@@ -646,7 +727,9 @@
         "w1": false,
         "h1": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     },
     "prova": {
       "done": false,
@@ -662,13 +745,16 @@
         "h1": false,
         "h2": false
       },
-      "studiedOn": ""
+      "studiedOn": "",
+      "itemUpdatedAt": {},
+      "updatedAt": null
     }
   },
-  "routineDate": "2026-12-10",
   "routineChecks": {},
   "errors": [],
+  "deletedErrorIds": [],
   "errorsRawNotes": "",
+  "errorsRawNotesUpdatedAt": null,
   "simulados": {},
   "estudosCaso": {},
   "worstSubjects": [
@@ -676,6 +762,7 @@
     "",
     ""
   ],
+  "worstSubjectsUpdatedAt": null,
   "bacen": {
     "days": {
       "bacen-01": {
@@ -691,7 +778,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-02": {
         "done": false,
@@ -707,7 +796,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-03": {
         "done": false,
@@ -723,7 +814,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-04": {
         "done": false,
@@ -739,7 +832,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-05": {
         "done": false,
@@ -755,7 +850,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-06": {
         "done": false,
@@ -770,7 +867,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-07": {
         "done": false,
@@ -784,7 +883,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-08": {
         "done": false,
@@ -800,7 +901,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-09": {
         "done": false,
@@ -816,7 +919,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-10": {
         "done": false,
@@ -832,7 +937,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-11": {
         "done": false,
@@ -848,7 +955,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-12": {
         "done": false,
@@ -864,7 +973,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-13": {
         "done": false,
@@ -879,7 +990,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-14": {
         "done": false,
@@ -893,7 +1006,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-15": {
         "done": false,
@@ -909,7 +1024,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-16": {
         "done": false,
@@ -925,7 +1042,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-17": {
         "done": false,
@@ -941,7 +1060,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-18": {
         "done": false,
@@ -957,7 +1078,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-19": {
         "done": false,
@@ -970,7 +1093,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-20": {
         "done": false,
@@ -985,7 +1110,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-21": {
         "done": false,
@@ -999,7 +1126,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-22": {
         "done": false,
@@ -1015,7 +1144,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-23": {
         "done": false,
@@ -1030,7 +1161,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-24": {
         "done": false,
@@ -1046,7 +1179,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-25": {
         "done": false,
@@ -1061,7 +1196,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-26": {
         "done": false,
@@ -1074,7 +1211,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-27": {
         "done": false,
@@ -1089,7 +1228,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-28": {
         "done": false,
@@ -1102,7 +1243,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-29": {
         "done": false,
@@ -1117,7 +1260,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-30": {
         "done": false,
@@ -1132,7 +1277,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-31": {
         "done": false,
@@ -1147,7 +1294,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-32": {
         "done": false,
@@ -1162,7 +1311,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-33": {
         "done": false,
@@ -1177,7 +1328,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-34": {
         "done": false,
@@ -1192,7 +1345,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-35": {
         "done": false,
@@ -1205,7 +1360,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-36": {
         "done": false,
@@ -1220,7 +1377,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-37": {
         "done": false,
@@ -1235,7 +1394,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-38": {
         "done": false,
@@ -1250,7 +1411,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-39": {
         "done": false,
@@ -1265,7 +1428,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-40": {
         "done": false,
@@ -1279,7 +1444,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-41": {
         "done": false,
@@ -1292,7 +1459,9 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       },
       "bacen-prova": {
         "done": false,
@@ -1308,18 +1477,23 @@
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
-        "notes": ""
+        "notes": "",
+        "itemUpdatedAt": {},
+        "updatedAt": null
       }
     },
     "routineChecks": {},
     "errors": [],
+    "deletedErrorIds": [],
     "errorsRawNotes": "",
+    "errorsRawNotesUpdatedAt": null,
     "simulados": {},
     "estudosCaso": {},
     "worstSubjects": [
       "",
       "",
       ""
-    ]
+    ],
+    "worstSubjectsUpdatedAt": null
   }
 }
