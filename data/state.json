@@ -1,7 +1,7 @@
 {
   "version": 4,
   "updatedAt": "2026-12-28T16:25:25.844Z",
-  "activeExam": "bacen",
+  "activeExam": "tce",
   "sharedTopics": {
     "lgpd-base": {
       "done": true,
@@ -1164,9 +1164,9 @@
         "items": {
           "w1": false,
           "w2": false,
-          "w3": false,
           "h1": false,
-          "h2": false
+          "h2": false,
+          "w3": false
         },
         "questionsDone": "",
         "questionsCorrect": "",
