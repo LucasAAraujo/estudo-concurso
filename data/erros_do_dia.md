@@ -1,6 +1,6 @@
 # erros_do_dia.md — Caderno de Erros (TCE-GO & BACEN TI)
 
-> Atualizado automaticamente em: 28/12/2026, 20:43:47
+> Atualizado automaticamente em: 29/12/2026, 15:41:01
 
 ## TCE-GO 2026/2027 (FCC)
 
