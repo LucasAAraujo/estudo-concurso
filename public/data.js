@@ -10,11 +10,7 @@ window.SCHEDULE_DATA = {
       '41 Blocos de Conteúdo + Estratégia de Prova',
       'TI alinhada aos 66 PDFs do Drive (Domine TI)',
       'Gerais mantidos no padrão FCC/TCE-GO',
-<<<<<<< Updated upstream
       '21 Tópicos Sincronizados com BACEN Perfil 3 (FGV)'
-=======
-      'Sincronizado com BACEN · Inteligência de Dados (FGV)'
->>>>>>> Stashed changes
     ],
     examDateIso: '2027-01-17',
     footerNote:

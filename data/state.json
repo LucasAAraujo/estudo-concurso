@@ -1207,9 +1207,9 @@
         "items": {
           "w1": false,
           "w2": false,
-          "w3": false,
           "h1": true,
-          "h2": true
+          "h2": true,
+          "w3": false
         },
         "questionsDone": "",
         "questionsCorrect": "",

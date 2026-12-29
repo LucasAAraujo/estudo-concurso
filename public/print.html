@@ -412,7 +412,7 @@
 </head>
 <body>
   <div class="screen-bar">
-    <div id="print-bar-title"><strong>Versão PDF para WhatsApp</strong> — Cronograma por Conteúdo</div>
+    <div><strong>Versão PDF para WhatsApp</strong> — Cronograma por Conteúdo TCE-GO 2026/2027 (TI)</div>
     <div class="screen-bar-actions">
       <a href="/" class="screen-btn secondary">← Voltar ao Site</a>
       <button onclick="window.print()" class="screen-btn">🖨 Salvar como PDF</button>
@@ -431,10 +431,6 @@
       const cleanMode = params.get('clean') === '1';
 
       document.title = `${DATA.meta.title} · Versão PDF`;
-      const barTitleEl = document.getElementById('print-bar-title');
-      if (barTitleEl) {
-        barTitleEl.innerHTML = `<strong>Versão PDF para WhatsApp</strong> — ${DATA.meta.title}`;
-      }
       if (examId === 'bacen') {
         const style = document.createElement('style');
         style.textContent = `
