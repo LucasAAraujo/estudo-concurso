@@ -549,7 +549,7 @@
   function renderHeaderAndStats() {
     if (activeExam === 'sync') {
       document.getElementById('footer-note').textContent =
-        'Central Unificada TCE-GO (FCC) + BACEN (FGV) · Todos os dados são salvos automaticamente em D:\\Workspace\\cronograma-tce-go\\data\\state.json.';
+        'Central Unificada TCE-GO (FCC) + BACEN · Perfil 3 Inteligência de Dados (FGV) · Todos os dados são salvos automaticamente em data/state.json.';
       return;
     }
 
@@ -1488,7 +1488,7 @@
         <p class="muted-small">${syncSum.pct}% das disciplinas em comum já aproveitadas nos 2 editais</p>
       </div>
       <div class="sync-stat-card">
-        <h3>🏦 BACEN (FGV)</h3>
+        <h3>🏦 BACEN · Dados (FGV)</h3>
         <div class="sync-stat-big">${bacenSum.pct}%</div>
         <div class="progress-track"><div class="progress-fill" style="width:${bacenSum.pct}%"></div></div>
         <p class="muted-small">${bacenSum.doneBlocks}/${bacenSum.totalBlocks} blocos · ${bacenSum.doneSub}/${bacenSum.totalSub} sub-blocos</p>

@@ -144,7 +144,7 @@ function generateErrorsMarkdown(state) {
 
   appendSection('TCE-GO 2026/2027 (FCC)', state.errors, state.errorsRawNotes);
   const bacen = state.bacen || {};
-  appendSection('BACEN 2026/2027 (FGV)', bacen.errors, bacen.errorsRawNotes);
+  appendSection('BACEN 2026/2027 (FGV) — Auditor: Perfil 3 (Inteligência de Dados)', bacen.errors, bacen.errorsRawNotes);
 
   return lines.join('\n');
 }
