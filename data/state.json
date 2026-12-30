@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-29T18:41:01.237Z",
+  "updatedAt": "2026-12-30T00:05:32.825Z",
   "activeExam": "bacen",
   "sharedTopics": {
     "lgpd-base": {
@@ -827,9 +827,10 @@
         "studiedOn": "",
         "notes": "",
         "itemUpdatedAt": {
-          "w1": "2026-12-29T18:41:01.188Z"
+          "w1": "2026-12-29T18:41:01.188Z",
+          "h1": "2026-12-30T00:05:32.801Z"
         },
-        "updatedAt": "2026-12-29T18:41:01.188Z"
+        "updatedAt": "2026-12-30T00:05:32.801Z"
       },
       "bacen-02": {
         "done": false,
