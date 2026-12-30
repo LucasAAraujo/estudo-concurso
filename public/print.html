@@ -540,8 +540,17 @@
                 items
                   .map(it => {
                     const chk = isItemChecked(b, it.id, group, it.syncKey);
-                    const curvaBadge = it.curva
-                      ? `<span style="font-size:6.5pt;font-weight:800;padding:0.5px 4px;border-radius:3px;margin-right:4px;background:${it.curva === 'A' ? '#fee2e2;color:#b91c1c' : it.curva === 'B' ? '#fef3c7;color:#92400e' : '#f1f5f9;color:#475569'};">Curva ${esc(it.curva)}</span>`
+                    const qSuf = typeof it.qCount === 'number' ? ` · ${it.qCount}q` : '';
+                    const cCode = it.curva ? String(it.curva).toUpperCase() : '';
+                    const cMap = {
+                      A: { lbl: `Curva A${qSuf}`, st: 'background:#fee2e2;color:#b91c1c' },
+                      B: { lbl: `Curva B${qSuf}`, st: 'background:#fef3c7;color:#92400e' },
+                      C: { lbl: `Curva C${qSuf}`, st: 'background:#f1f5f9;color:#475569' },
+                      E: { lbl: `Emergente${qSuf}`, st: 'background:#f3e8ff;color:#6b21a8' },
+                      N: { lbl: 'Novo Edital (0q)', st: 'background:#e0e7ff;color:#3730a3' }
+                    };
+                    const curvaBadge = cMap[cCode]
+                      ? `<span style="font-size:6.5pt;font-weight:800;padding:0.5px 4px;border-radius:3px;margin-right:4px;${cMap[cCode].st};">${esc(cMap[cCode].lbl)}</span>`
                       : '';
                     const fgvHint = it.fgvTip
                       ? `<div style="font-size:6.7pt;color:#92400e;margin-top:1px;">🎯 FGV: ${esc(it.fgvTip)}</div>`

@@ -400,7 +400,7 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-04',
           blockLabel: 'Bloco 04',
-          topicTitle: '[D4] Distribuições Discretas (Binomial & Poisson) + [D1] Fundamentos & Ciclo de Vida dos Dados',
+          topicTitle: '[D4] Distribuições Discretas (Binomial & Poisson) + [D1] Modelagem ER & Relacional (Comece por aqui!)',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '15q D4 (D+1): Probabilidade condicional, independência e Teorema de Bayes (FGV).', curva: 'B', qCount: 19 },
@@ -417,21 +417,21 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D1 — Fundamentos & Ciclo de Vida dos Dados:</strong> Dado, informação, conhecimento, evidência e inteligência; estruturados/semi/não estruturados; <strong>cadastrais, transacionais, analíticos, geoespaciais, temporais, mestres e de referência</strong>; ciclo de vida (criação→descarte); fontes internas/externas; dados abertos, públicos e restritos.',
-              curva: 'B',
-              qCount: 7,
-              driveRef: '02. Dados > 06. Governança · 07. Dados Abertos'
+              html: '<strong>Noite · D1 — Modelagem ER & Relacional (Comece por aqui!):</strong> Modelagem conceitual, lógica e física; <strong>MER</strong> (entidades fortes/fracas, atributos compostos/multivalorados, relacionamentos, cardinalidade, generalização/especialização), chaves e integridade referencial.',
+              curva: 'A',
+              qCount: 18,
+              driveRef: '01. BD > 01–04. Conceitos, Projeto, Mod. Conceitual e Lógica'
             }
           ]
         },
         {
           id: 'bacen-05',
           blockLabel: 'Bloco 05',
-          topicTitle: '[D4] Distribuições Contínuas (Normal, Exponencial & TCL) + [D1] Metadados, Catálogo & Linhagem',
+          topicTitle: '[D4] Distribuições Contínuas (Normal, Exponencial & TCL) + [D1] Normalização (1FN–BCNF) & Desnormalização',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '15q D4 (D+1): Distribuições Binomial e Poisson (FGV).', curva: 'A', qCount: 57 },
-            { id: 'w2', html: '10q D1 (D+1): Fundamentos, tipos de dados, ciclo de vida e dados abertos (FGV).', curva: 'B', qCount: 7 },
+            { id: 'w2', html: '15q D1 (D+1): Modelagem ER, cardinalidades e chaves (FGV).', curva: 'A', qCount: 18 },
             { id: 'w3', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Norma-padrão (crase, concordância, pontuação).', curva: 'A', qCount: 33 }
           ],
           homeItems: [
@@ -445,21 +445,22 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D1 — Metadados & Rastreabilidade:</strong> <strong>Metadados técnicos, operacionais e de negócio</strong>; <strong>catálogo, glossário de negócios, dicionário de dados, linhagem (lineage), proveniência, rastreabilidade e auditabilidade</strong>.',
-              curva: 'B',
-              qCount: 7,
-              driveRef: '02. Dados > 06. Governança e Gestão de Dados - Teoria.pdf',
-              fgvTip: 'Diferencie bem: Glossário = termos de negócio; Dicionário = estrutura técnica (tipos/tamanhos); Catálogo = inventário pesquisável; Linhagem = caminho ponta a ponta.'
+              html: '<strong>Noite · D1 — Normalização (1FN–BCNF) & Desnormalização:</strong> Dependências funcionais, <strong>1FN (atomicidade), 2FN (sem dep. parcial), 3FN (sem dep. transitiva), BCNF</strong> e trade-offs de desnormalização para leitura analítica.',
+              curva: 'A',
+              qCount: 18,
+              syncKey: 'bd-sgbd-modelagem',
+              driveRef: '01. BD > 05. Normalização + 11.01 Oracle',
+              fgvTip: 'A FGV costuma mostrar uma tabela preenchida e perguntar qual forma normal foi violada — sempre cheque primeiro se a chave primária é composta (2FN)!'
             }
           ]
         },
         {
           id: 'bacen-06',
           blockLabel: 'Bloco 06',
-          topicTitle: 'Bloco Estendido: [D4] t de Student, Qui-quadrado e F + [D1] Modelagem Conceitual/Lógica (MER)',
+          topicTitle: 'Bloco Estendido: [D4] t de Student, Qui-quadrado e F + [D1] SQL pt. 1 (Cláusulas, NULL & Agregações)',
           type: 'weekend',
           workItems: [
-            { id: 'w1', html: '<strong>Manhã (2h30) · Bateria D4:</strong> 25q FGV de Distribuições (Binomial, Poisson, Exponencial, Normal, TCL) + revisão dos erros.', curva: 'A', qCount: 57 },
+            { id: 'w1', html: '<strong>Manhã (2h30) · Bateria D4/D1:</strong> 20q Distribuições (D4) + 15q Normalização 1FN–BCNF (D1) — FGV.', curva: 'A', qCount: 57, relatedSyncKey: 'bd-sgbd-modelagem' },
             { id: 'w2', html: '12q G1 Português FGV (Reescrita mantendo sentido).', curva: 'A', qCount: 19 }
           ],
           homeItems: [
@@ -472,20 +473,21 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Tarde · D1 — Modelagem ER & Relacional:</strong> Modelagem conceitual, lógica e física; <strong>MER</strong> (entidades fortes/fracas, atributos compostos/multivalorados, relacionamentos, cardinalidade, generalização/especialização), chaves e integridade referencial.',
+              html: '<strong>Tarde · D1 — SQL pt. 1 (Fast-Track Dev + Pegadinhas FGV):</strong> DDL, DML, DQL, DCL; ordem lógica (<code>FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BY</code>), <strong>lógica 3-valores com NULL</strong>, <code>COUNT(*) × COUNT(col)</code>, <code>UNION × UNION ALL</code>, <code>INTERSECT/EXCEPT</code>.',
               curva: 'A',
-              qCount: 18,
-              driveRef: '01. BD > 01–04. Conceitos, Projeto, Mod. Conceitual e Lógica'
+              qCount: 32,
+              driveRef: '01. BD > 06. Modelagem Física (SQL) - Teoria.pdf',
+              fgvTip: 'SQL é o líder absoluto de D1 (32/133q)! Cuidado com comparações com NULL (nunca use = NULL, só IS NULL) e WHERE filtrando linhas vs HAVING filtrando grupos.'
             }
           ]
         },
         {
           id: 'bacen-07',
           blockLabel: 'Bloco 07',
-          topicTitle: '[D4] Amostragem & Vieses + [D1] Normalização (1FN–BCNF) & Desnormalização',
+          topicTitle: '[D4] Amostragem & Vieses + [D1] SQL pt. 2 (JOINs, Subconsultas & Funções)',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '15q D1 (D+1): Modelagem ER, cardinalidades e chaves (FGV).', curva: 'A', qCount: 18 },
+            { id: 'w1', html: '15q D1 (D+1): SQL cláusulas, NULL, GROUP BY/HAVING e conjuntos (FGV).', curva: 'A', qCount: 32 },
             { id: 'w2', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Conectores e relações lógicas.', curva: 'A', qCount: 9 },
             { id: 'w3', html: '10q Revisão D+7 (D4 Descritiva & Bayes).' }
           ],
@@ -500,23 +502,22 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D1 — Normalização (1FN–BCNF) & Desnormalização:</strong> Dependências funcionais, <strong>1FN (atomicidade), 2FN (sem dep. parcial), 3FN (sem dep. transitiva), BCNF</strong> e trade-offs de desnormalização para leitura analítica.',
+              html: '<strong>Noite · D1 — SQL pt. 2 (JOINs & Subconsultas):</strong> <strong>JOINs (INNER, LEFT, RIGHT, FULL, CROSS, SELF)</strong>, subconsultas correlacionadas (`EXISTS`/`IN`/`ANY`/`ALL`), <strong>funções de texto, data e conversão (`CAST`/`COALESCE`)</strong>, <code>DELETE × TRUNCATE × DROP</code> e integridade (`CASCADE` × `RESTRICT`/`NO ACTION`).',
               curva: 'A',
-              qCount: 18,
-              syncKey: 'bd-sgbd-modelagem',
-              driveRef: '01. BD > 05. Normalização + 11.01 Oracle',
-              fgvTip: 'A FGV costuma mostrar uma tabela preenchida e perguntar qual forma normal foi violada — sempre cheque primeiro se a chave primária é composta (2FN)!'
+              qCount: 32,
+              driveRef: '01. BD > 06. Modelagem Física (SQL) - Teoria.pdf',
+              fgvTip: 'Atenção FGV: NOT IN com NULL na subconsulta retorna ZERO linhas! Prefira NOT EXISTS.'
             }
           ]
         },
         {
           id: 'bacen-08',
           blockLabel: 'Bloco 08',
-          topicTitle: '[D4] Estimação Pontual, Intervalo de Confiança & Tamanho Amostral + [D1] SQL pt. 1 (Cláusulas & NULL)',
+          topicTitle: '[D4] Estimação Pontual, Intervalo de Confiança & Tamanho Amostral + [D1] SQL Avançado (CTEs, Window & Views)',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '15q D4 (D+1): Amostragem e vieses (FGV).', curva: 'B', qCount: 10 },
-            { id: 'w2', html: '15q D1 (D+1): Normalização 1FN–BCNF e desnormalização (FGV).', curva: 'A', qCount: 18, relatedSyncKey: 'bd-sgbd-modelagem' },
+            { id: 'w2', html: '15q D1 (D+1): JOINs, subconsultas, DELETE×TRUNCATE e CASCADE (FGV).', curva: 'A', qCount: 32 },
             { id: 'w3', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Significação das palavras, parônimos e coesão.', curva: 'B', qCount: 19 }
           ],
           homeItems: [
@@ -530,22 +531,23 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D1 — SQL pt. 1 (Fast-Track Dev + Pegadinhas FGV):</strong> DDL, DML, DQL, DCL; ordem lógica (<code>FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BY</code>), <strong>lógica 3-valores com NULL</strong>, <code>COUNT(*) × COUNT(col)</code>, <code>UNION × UNION ALL</code>, <code>INTERSECT/EXCEPT</code>.',
-              curva: 'A',
-              qCount: 32,
-              driveRef: '01. BD > 06. Modelagem Física (SQL) - Teoria.pdf',
-              fgvTip: 'SQL é o líder absoluto de D1 (32/133q)! Cuidado com comparações com NULL (nunca use = NULL, só IS NULL) e WHERE filtrando linhas vs HAVING filtrando grupos.'
+              html: '<strong>Noite · D1 — SQL Avançado (CTEs & Window Functions):</strong> <strong>CTEs (`WITH` e CTEs recursivas!)</strong>, <strong>Funções de Janela (`OVER`, `PARTITION BY`, `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `LAG`/`LEAD`)</strong>, <strong>Views (e materializadas), tabelas temporárias, stored procedures e functions</strong>.',
+              curva: 'E',
+              qCount: 6,
+              syncKey: 'bd-sql',
+              driveRef: '01. BD > 12. SQL Avançado - Teoria.pdf',
+              fgvTip: 'CTEs caíram na CVM 2024 e TCE-SC 2026! Diferencie RANK (pula posições: 1,1,3) × DENSE_RANK (não pula: 1,1,2) × ROW_NUMBER (1,2,3).'
             }
           ]
         },
         {
           id: 'bacen-09',
           blockLabel: 'Bloco 09',
-          topicTitle: '[D4] Testes de Hipóteses pt. 1 (p-valor, Erros I/II, z e t) + [D1] SQL pt. 2 (JOINs, Subconsultas & Funções)',
+          topicTitle: '[D4] Testes de Hipóteses pt. 1 (p-valor, Erros I/II, z e t) + [D1] Fundamentos, Ciclo de Vida & Metadados',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '15q D4 (D+1): Estimação, IC e tamanho de amostra (FGV).', curva: 'A', qCount: 24 },
-            { id: 'w2', html: '15q D1 (D+1): SQL cláusulas, NULL, GROUP BY/HAVING e conjuntos (FGV).', curva: 'A', qCount: 32 },
+            { id: 'w2', html: '15q D1 (D+1): SQL Avançado — CTEs, Window Functions e Views (FGV).', curva: 'E', qCount: 6, relatedSyncKey: 'bd-sql' },
             { id: 'w3', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Ideia principal, inferência e pronomes.', curva: 'B', qCount: 12 }
           ],
           homeItems: [
@@ -559,22 +561,22 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D1 — SQL pt. 2:</strong> <strong>JOINs (INNER, LEFT, RIGHT, FULL, CROSS, SELF)</strong>, subconsultas correlacionadas (`EXISTS`/`IN`/`ANY`/`ALL`), <strong>funções de texto, data e conversão (`CAST`/`COALESCE`)</strong>, <code>DELETE × TRUNCATE × DROP</code> e integridade (`CASCADE` × `RESTRICT`/`NO ACTION`).',
-              curva: 'A',
-              qCount: 32,
-              driveRef: '01. BD > 06. Modelagem Física (SQL) - Teoria.pdf',
-              fgvTip: 'Atenção FGV: NOT IN com NULL na subconsulta retorna ZERO linhas! Prefira NOT EXISTS.'
+              html: '<strong>Noite · D1 — Fundamentos, Ciclo de Vida & Metadados:</strong> Dado→Inteligência; estruturados/semi/não estruturados; <strong>geoespaciais, temporais, mestres e referência</strong>; ciclo de vida (criação→descarte); dados abertos; <strong>metadados (técnicos/operacionais/negócio), catálogo, glossário, dicionário, linhagem, proveniência e auditabilidade</strong>.',
+              curva: 'B',
+              qCount: 7,
+              driveRef: '02. Dados > 06. Governança · 07. Dados Abertos',
+              fgvTip: 'Glossário = termos de negócio; Dicionário = estrutura técnica; Catálogo = inventário pesquisável; Linhagem = caminho ponta a ponta.'
             }
           ]
         },
         {
           id: 'bacen-10',
           blockLabel: 'Bloco 10',
-          topicTitle: '[D4] Testes de Hipóteses pt. 2 (ANOVA, Qui² & Não Paramétricos) + [D1] SQL Avançado (CTEs, Window & Views)',
+          topicTitle: '[D4] Testes de Hipóteses pt. 2 (ANOVA, Qui² & Não Paramétricos) + [D1] Arquiteturas Analíticas (DW, Data Lake, Lakehouse & Data Mesh)',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '15q D4 (D+1): Testes de hipóteses, p-valor, Erros I/II e testes z/t (FGV).', curva: 'A', qCount: 26 },
-            { id: 'w2', html: '15q D1 (D+1): JOINs, subconsultas, DELETE×TRUNCATE e CASCADE (FGV).', curva: 'A', qCount: 32 },
+            { id: 'w2', html: '10q D1 (D+1): Tipos de dados, ciclo de vida, metadados e linhagem (FGV).', curva: 'B', qCount: 7 },
             { id: 'w3', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Interpretação e inferência.', curva: 'A', qCount: 39 }
           ],
           homeItems: [
@@ -588,12 +590,11 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D1 — SQL Avançado:</strong> <strong>CTEs (`WITH` e CTEs recursivas!)</strong>, <strong>Funções de Janela (`OVER`, `PARTITION BY`, `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `LAG`/`LEAD`)</strong>, <strong>Views (e materializadas), tabelas temporárias, stored procedures e functions</strong>.',
-              curva: 'E',
-              qCount: 6,
-              syncKey: 'bd-sql',
-              driveRef: '01. BD > 12. SQL Avançado - Teoria.pdf',
-              fgvTip: 'CTEs caíram na CVM 2024 e TCE-SC 2026! Diferencie RANK (pula posições: 1,1,3) × DENSE_RANK (não pula: 1,1,2) × ROW_NUMBER (1,2,3).'
+              html: '<strong>Noite · D1 — Arquiteturas Analíticas (Depois do núcleo SQL/MER):</strong> <strong>OLTP × OLAP</strong>, <strong>Data Warehouse (Inmon × Kimball), Data Mart, Data Lake (schema-on-read), Data Lakehouse (ACID sobre Lake), Data Mesh (domínios/dados como produto)</strong> e arquiteturas híbridas/em nuvem.',
+              curva: 'B',
+              qCount: 9,
+              driveRef: '02. Dados > 02. BI · 03. Data Lake',
+              fgvTip: 'DW segundo Inmon (orientado a assunto, integrado, variante no tempo, não volátil) caiu na discursiva do MPES 2026!'
             }
           ]
         },
@@ -612,10 +613,10 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-12',
           blockLabel: 'Bloco 12',
-          topicTitle: 'Bloco Estendido: [D4] Testes A/B & Bootstrap + [D1] ACID, Isolamento, Índices & Planos de Execução',
+          topicTitle: 'Bloco Estendido: [D4] Testes A/B & Bootstrap + [D1] Modelagem Dimensional (Estrela, Floco, OLAP & SCD 1/2/3)',
           type: 'weekend',
           workItems: [
-            { id: 'w1', html: '<strong>Manhã (2h30):</strong> 15q D4 (ANOVA/Qui²/Não Param.) + 15q D1 (CTEs/Window Functions/Views).', curva: 'A', relatedSyncKey: 'bd-sql' },
+            { id: 'w1', html: '<strong>Manhã (2h30):</strong> 15q D4 (ANOVA/Qui²/Não Param.) + 15q D1 (OLTP×OLAP, DW, Data Lake, Lakehouse, Data Mesh).', curva: 'A' },
             { id: 'w2', html: '10q G1 Português + 8q G2 Inglês FGV (ritmo de prova).', curva: 'A' }
           ],
           homeItems: [
@@ -628,11 +629,11 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Tarde · D1 — ACID, Isolamento, Índices & Otimização:</strong> Transações e <strong>ACID</strong>, <strong>níveis de isolamento (dirty/non-repeatable/phantom read)</strong>, bloqueios/deadlock, <strong>RPO × RTO e backup/WAL</strong>; <strong>índices (B-Tree, Hash, Bitmap), particionamento e planos de execução (`EXPLAIN`)</strong>.',
-              curva: 'A',
-              qCount: 31,
-              driveRef: '01. BD > 11. Transações (ACID) - Teoria.pdf',
-              fgvTip: 'ACID (16q) + Índices/Planos (15q) = 31q em D1! Decore a matriz de anomalias de isolamento e quando índice piora escrita (INSERT/UPDATE).'
+              html: '<strong>Tarde · D1 — Modelagem Dimensional & SCD:</strong> Tabela fato (granularidade, medidas aditivas/semi/não aditivas) e dimensões; <strong>Esquema Estrela × Floco de Neve</strong>; operações OLAP (drill-down, roll-up, slice, dice, pivot); <strong>Dimensões Lentamente Mutáveis (SCD Tipos 1, 2 e 3)</strong>.',
+              curva: 'B',
+              qCount: 14,
+              driveRef: '02. Dados > 02. Business Intelligence - Teoria.pdf',
+              fgvTip: 'Modelo estrela caiu na discursiva da CVM 2024! SCD tem 0q na amostra: Tipo 1 sobrescreve, Tipo 2 cria nova linha com vigência (histórico!), Tipo 3 nova coluna.'
             }
           ]
         },
@@ -642,7 +643,7 @@ window.BACEN_SCHEDULE_DATA = {
           topicTitle: 'SIMULADO FGV 1 (D4 Base + D1 Base + G1/G2) + DISCURSIVA #1 (Aposta #4: DW/Lakehouse/SCD)',
           type: 'simulado',
           workItems: [
-            { id: 'w1', html: '<span class="highlight-amber">SIMULADO FGV 1 (2h30):</span> 50q FGV (10 G1 + 8 G2 + 18 D4 Base + 14 D1 Base).' }
+            { id: 'w1', html: '<span class="highlight-amber">SIMULADO FGV 1 (2h30):</span> 50q FGV (10 G1 + 8 G2 + 18 D4 Base + 14 D1 MER/Normalização/SQL/DW/Dimensional).' }
           ],
           homeItems: [
             { id: 'h1', html: '<span class="highlight-amber">DISCURSIVA #1 (1h30 · 30 linhas à mão):</span> <strong>Aposta #4:</strong> OLTP × DW (Inmon/Kimball) × Lakehouse e Modelo Dimensional com SCD.' },
@@ -655,9 +656,9 @@ window.BACEN_SCHEDULE_DATA = {
           topicTitle: '[D4] Econometria pt. 1 (Regressão Linear Simples & Múltipla / MQO) + [D1] NoSQL & Teorema CAP',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '15q D1 (D+1): ACID, níveis de isolamento, RPO×RTO e índices/planos (FGV).', curva: 'A', qCount: 31 },
+            { id: 'w1', html: '15q D1 (D+1): Modelagem Dimensional (Estrela/Floco/OLAP/SCD) — FGV.', curva: 'B', qCount: 14 },
             { id: 'w2', html: '10q Revisão Erros do Simulado 1.' },
-            { id: 'w3', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Norma-padrão.' , curva: 'A', qCount: 33 }
+            { id: 'w3', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Norma-padrão.', curva: 'A', qCount: 33 }
           ],
           homeItems: [
             {
@@ -682,7 +683,7 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-15',
           blockLabel: 'Bloco 15',
-          topicTitle: '[D4] Econometria pt. 2 (Pressupostos MQO, VIF, Heterocedasticidade & Autocorrelação) + [D1] DW, Data Lake, Lakehouse & Data Mesh',
+          topicTitle: '[D4] Econometria pt. 2 (Pressupostos MQO, VIF, Heterocedasticidade & Autocorrelação) + [D1] Transações ACID, Isolamento & Backup',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '15q D4 (D+1): Regressão Linear Simples e Múltipla / MQO (FGV).', curva: 'A', qCount: 21 },
@@ -700,22 +701,22 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D1 — Arquiteturas Analíticas:</strong> <strong>OLTP × OLAP</strong>, <strong>Data Warehouse (Inmon × Kimball), Data Mart, Data Lake (schema-on-read), Data Lakehouse (ACID sobre Lake), Data Mesh (domínios/dados como produto)</strong> e arquiteturas híbridas/em nuvem.',
-              curva: 'B',
-              qCount: 9,
-              driveRef: '02. Dados > 02. BI · 03. Data Lake',
-              fgvTip: 'DW segundo Inmon (orientado a assunto, integrado, variante no tempo, não volátil) caiu na discursiva do MPES 2026!'
+              html: '<strong>Noite · D1 — Transações ACID, Concorrência & Recuperação:</strong> Propriedades <strong>ACID</strong>, <strong>níveis de isolamento (Read Uncommitted/Committed, Repeatable Read, Serializable; dirty/non-repeatable/phantom read)</strong>, bloqueios/deadlock, log WAL, <strong>RPO × RTO e backup</strong>.',
+              curva: 'A',
+              qCount: 16,
+              driveRef: '01. BD > 11. Transações (ACID) - Teoria.pdf',
+              fgvTip: '16 questões reais! Decore a matriz exata de anomalias evitadas em cada nível de isolamento.'
             }
           ]
         },
         {
           id: 'bacen-16',
           blockLabel: 'Bloco 16',
-          topicTitle: '[D4] Regressão Logística & GLMs + [D1] Modelagem Dimensional (Estrela, Floco, OLAP & SCD 1/2/3)',
+          topicTitle: '[D4] Regressão Logística & GLMs + [D1] Índices, Particionamento & Planos de Execução',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '15q D4 (D+1): Diagnósticos MQO (VIF, heterocedasticidade, autocorrelação) — FGV.', curva: 'A', qCount: 21 },
-            { id: 'w2', html: '15q D1 (D+1): OLTP×OLAP, DW, Data Mart, Data Lake, Lakehouse e Data Mesh (FGV).', curva: 'B', qCount: 9 },
+            { id: 'w2', html: '15q D1 (D+1): Transações ACID, isolamento, bloqueios e RPO×RTO (FGV).', curva: 'A', qCount: 16 },
             { id: 'w3', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Coesão e conectores.', curva: 'B', qCount: 18 }
           ],
           homeItems: [
@@ -729,11 +730,11 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D1 — Modelagem Dimensional & SCD:</strong> Tabela fato (granularidade, medidas aditivas/semi/não aditivas) e dimensões; <strong>Esquema Estrela × Floco de Neve</strong>; operações OLAP (drill-down, roll-up, slice, dice, pivot); <strong>Dimensões Lentamente Mutáveis (SCD Tipos 1, 2 e 3)</strong>.',
-              curva: 'B',
-              qCount: 14,
-              driveRef: '02. Dados > 02. Business Intelligence - Teoria.pdf',
-              fgvTip: 'Modelo estrela caiu na discursiva da CVM 2024! SCD tem 0q na amostra, mas é clássico: Tipo 1 sobrescreve, Tipo 2 cria nova linha com vigência (mantém histórico!), Tipo 3 nova coluna.'
+              html: '<strong>Noite · D1 — Índices, Particionamento & Otimização de Consultas:</strong> <strong>Índices (B-Tree, Hash, Bitmap, clusterizado × não clusterizado)</strong>, particionamento (horizontal/vertical, range/list/hash), <strong>planos de execução (`EXPLAIN` — Seq Scan × Index Scan, Hash/Merge/Nested Loop Join)</strong> e tuning.',
+              curva: 'A',
+              qCount: 15,
+              driveRef: '01. BD > 12. SQL Avançado - Teoria.pdf',
+              fgvTip: '15 questões reais! Índice acelera SELECT/WHERE/JOIN, mas gera overhead em INSERT/UPDATE/DELETE e ocupa espaço.'
             }
           ]
         },
@@ -1304,11 +1305,124 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-40',
           blockLabel: 'Bloco 40',
-          topicTitle: '[D3] Computação em Nuvem pt. 1 & pt. 2 (Líder de D3: 31% das questões!)',
+          topicTitle: '[D3] ETL × ELT (Comece por aqui!) + APIs REST/GraphQL, JSON/XML & Scraping',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '15q Revisão Erros Simulado 3 (D6 + G3).' },
             { id: 'w2', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Norma-padrão e pontuação.', curva: 'A', qCount: 33 }
+          ],
+          homeItems: [
+            {
+              id: 'h1',
+              html: '<strong>Manhã · D3 — ETL × ELT (Comece por aqui!):</strong> Extração, transformação, carga, staging, validação e reconciliação; <strong>ETL vs ELT</strong>; pipelines em lote vs tempo real/streaming.',
+              curva: 'B',
+              qCount: 6,
+              driveRef: '02. Dados > 09. Pipeline de Dados - Teoria.pdf'
+            },
+            {
+              id: 'h2',
+              html: '<strong>Noite · D3 — APIs & Integração (Fast-Track Dev):</strong> <strong>APIs REST</strong> (métodos, idempotência GET/PUT/DELETE × POST, status 2xx/4xx/5xx, 401×403), <strong>GraphQL</strong> (over/underfetching), formatos <strong>CSV, JSON e XML</strong> e <strong>Web Scraping</strong>.',
+              curva: 'A',
+              qCount: 15,
+              syncKey: 'dev-apis-ed',
+              driveRef: '07. Eng. SW > 03. Web Services + 07. Web Scraping'
+            }
+          ]
+        },
+        {
+          id: 'bacen-41',
+          blockLabel: 'Bloco 41',
+          topicTitle: '[D3] Apache Spark (Lazy, Shuffle & Skew) + Streaming, Apache Kafka & Lambda×Kappa',
+          type: 'normal',
+          workItems: [
+            { id: 'w1', html: '18q D3 (D+1): ETL×ELT, APIs REST/GraphQL, JSON/XML e Scraping (FGV).', curva: 'A', qCount: 15, relatedSyncKey: 'dev-apis-ed' },
+            { id: 'w2', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Vocabulário e T/F.', curva: 'A', qCount: 32 }
+          ],
+          homeItems: [
+            {
+              id: 'h1',
+              html: '<strong>Manhã · D3 — Apache Spark (Foco FGV!):</strong> Arquitetura (Driver, Executors, Cluster Manager), <strong>RDD × DataFrame × Dataset, Spark SQL</strong>, <strong>Lazy Evaluation (transformações narrow/wide × ações)</strong>, particionamento, <strong>shuffle (`groupByKey` × `reduceByKey`)</strong> e AQE/data skew.',
+              curva: 'A',
+              qCount: 19,
+              syncKey: 'ia-dl-nlp-bigdata',
+              driveRef: '02. Dados > 08. Big Data Avançado - Teoria.pdf',
+              fgvTip: 'Clássico FGV: qual operação dispara execução (action: collect/count/save) vs transformação lazy (map/filter), e por que reduceByKey evita shuffle excessivo.'
+            },
+            {
+              id: 'h2',
+              html: '<strong>Noite · D3 — Streaming & Apache Kafka:</strong> Mensageria pub/sub, filas × tópicos; <strong>Apache Kafka</strong> (brokers, tópicos, <strong>partições, offsets, consumer groups</strong>, retenção) e <strong>Arquiteturas Lambda × Kappa</strong>.',
+              curva: 'E',
+              qCount: 9,
+              driveRef: '07. Eng. SW > 05. Arq. Eventos (+ resumo Kafka)',
+              fgvTip: '9q recentes na FGV + Aposta Discursiva #6! No Kafka, ordem só é garantida DENTRO de cada partição.'
+            }
+          ]
+        },
+        {
+          id: 'bacen-42',
+          blockLabel: 'Bloco 42',
+          topicTitle: '[D3] Apache Airflow & CDC + Big Data (3Vs) & Ecossistema Hadoop (HDFS/YARN/Hive)',
+          type: 'normal',
+          workItems: [
+            { id: 'w1', html: '18q D3 (D+1): Apache Spark (lazy/shuffle/skew) e Kafka/Streaming (FGV).', curva: 'A', qCount: 19 },
+            { id: 'w2', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Tipos textuais e reescrita.', curva: 'A', qCount: 39 }
+          ],
+          homeItems: [
+            {
+              id: 'h1',
+              html: '<strong>Manhã · D3 — Apache Airflow & CDC:</strong> Orquestração, agendamento e dependências; <strong>Apache Airflow</strong> (DAGs, Tasks, Operators, Sensors, XComs, Schedules, Retries, Backfill); <strong>CDC (captura de alterações log-based)</strong>, idempotência e resiliência.',
+              curva: 'E',
+              qCount: 1,
+              driveRef: '02. Dados > 09. Pipeline de Dados (+ resumo Airflow/CDC)',
+              fgvTip: 'Caiu na CGE-SP 2025! Saiba o que é idempotência em pipeline (reprocessar o mesmo lote não gera duplicidade!).'
+            },
+            {
+              id: 'h2',
+              html: '<strong>Noite · D3 — Big Data (3Vs) & Ecossistema Hadoop:</strong> Conceito e os <strong>Vs do Big Data</strong> (volume, variedade, velocidade); <strong>Hadoop, HDFS (NameNode/DataNode/blocos/replicação), MapReduce, YARN e Apache Hive</strong>.',
+              curva: 'A',
+              qCount: 23,
+              driveRef: '02. Dados > 04. Big Data - Teoria.pdf'
+            }
+          ]
+        },
+        {
+          id: 'bacen-43',
+          blockLabel: 'Bloco 43',
+          topicTitle: '[D3] Parquet & Particionamento + Observabilidade de Pipelines (PromQL/Logs/Traces) & DataOps',
+          type: 'normal',
+          workItems: [
+            { id: 'w1', html: '15q D3 (D+1): Airflow/CDC e Hadoop/HDFS/MapReduce/YARN/Hive (FGV).', curva: 'A', qCount: 19 },
+            { id: 'w2', html: '<strong>Almoço · G3 RLM FGV:</strong> 10q de Aritmética e Porcentagem.', curva: 'A', qCount: 15 }
+          ],
+          homeItems: [
+            {
+              id: 'h1',
+              html: '<strong>Manhã · D3 — Formatos Analíticos (Parquet):</strong> <strong>Apache Parquet</strong> (armazenamento colunar, compressão por coluna, predicate pushdown e particionamento de arquivos no Data Lake/Lakehouse).',
+              curva: 'N',
+              qCount: 0,
+              noDrivePdf: true,
+              fgvTip: '0 questões históricas FGV, mas conceito-chave para discursiva de Lakehouse/Spark (colunar = lê só as colunas do SELECT!).'
+            },
+            {
+              id: 'h2',
+              html: '<strong>Noite · D3 — Observabilidade & DataOps:</strong> 3 pilares (<strong>Logs, Métricas e Traces</strong>), alertas, <strong>Prometheus/Grafana (PromQL e explosão de cardinalidade!)</strong>, repetição/backoff, recuperação, escalabilidade, disponibilidade e <strong>DataOps</strong>.',
+              curva: 'E',
+              qCount: 6,
+              syncKey: 'devops-iac-obs',
+              driveRef: '09. DevOps > 01. DevOps/CI-CD (+ resumo Observabilidade/DataOps)',
+              fgvTip: 'Observabilidade com PromQL/cardinalidade caiu 6 vezes na FGV em 2025–26! Evite labels de alta cardinalidade (ex.: user_id) em métricas.'
+            }
+          ]
+        },
+        {
+          id: 'bacen-44',
+          blockLabel: 'Bloco 44',
+          topicTitle: '[D3] Computação em Nuvem pt. 1 & pt. 2 (Líder de D3 na FGV: 31% das questões!)',
+          type: 'normal',
+          workItems: [
+            { id: 'w1', html: '15q D3 (D+1): Observabilidade, PromQL e DataOps (FGV).', curva: 'E', qCount: 6, relatedSyncKey: 'devops-iac-obs' },
+            { id: 'w2', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Inferência e conectores.', curva: 'A', qCount: 9 },
+            { id: 'w3', html: '10q Revisão D+7 (D6 PLN, LLMs & RAG).' }
           ],
           homeItems: [
             {
@@ -1322,121 +1436,10 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D3 — Nuvem pt. 2 (Serverless, Dados & Custos):</strong> Armazenamento (objeto/bloco/arquivo), bancos e serviços analíticos gerenciados, <strong>serverless e cold start</strong>, elasticidade × escalabilidade, custos/FinOps, continuidade, portabilidade e conformidade.',
+              html: '<strong>Noite · D3 — Nuvem pt. 2 (Serverless, Dados & FinOps) + Esqueleto Discursivo #6:</strong> Armazenamento (objeto/bloco/arquivo), serviços analíticos gerenciados, <strong>serverless/cold start</strong>, elasticidade, custos, portabilidade e conformidade + rascunho da Aposta #6 (Pipeline Pix).',
               curva: 'A',
               qCount: 27,
               driveRef: '13. Outros tópicos > 02. Computação em Nuvem - Teoria.pdf'
-            }
-          ]
-        },
-        {
-          id: 'bacen-41',
-          blockLabel: 'Bloco 41',
-          topicTitle: '[D3] Big Data (3Vs), Hadoop/HDFS/YARN/Hive + Apache Spark (Lazy, Shuffle & Skew)',
-          type: 'normal',
-          workItems: [
-            { id: 'w1', html: '20q D3 (D+1): Computação em Nuvem (IaaS/PaaS/SaaS, serverless, Multi-AZ) — FGV.', curva: 'A', qCount: 27, relatedSyncKey: 'cloud-virt' },
-            { id: 'w2', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Vocabulário e T/F.', curva: 'A', qCount: 32 }
-          ],
-          homeItems: [
-            {
-              id: 'h1',
-              html: '<strong>Manhã · D3 — Big Data & Ecossistema Hadoop:</strong> Conceito e os <strong>Vs do Big Data</strong> (volume, variedade, velocidade, veracidade, valor); <strong>Hadoop, HDFS (NameNode/DataNode/blocos/replicação), MapReduce, YARN e Apache Hive</strong>.',
-              curva: 'A',
-              qCount: 23,
-              driveRef: '02. Dados > 04. Big Data - Teoria.pdf',
-              fgvTip: 'Os 3Vs têm 4q (Curva C), mas o conjunto Spark + Hadoop soma 19q (22% de D3)!'
-            },
-            {
-              id: 'h2',
-              html: '<strong>Noite · D3 — Apache Spark (Foco FGV!):</strong> Arquitetura (Driver, Executors, Cluster Manager), <strong>RDD × DataFrame × Dataset, Spark SQL</strong>, <strong>Lazy Evaluation (transformações narrow/wide × ações)</strong>, particionamento, <strong>shuffle (`groupByKey` × `reduceByKey`)</strong> e AQE/data skew.',
-              curva: 'A',
-              qCount: 19,
-              syncKey: 'ia-dl-nlp-bigdata',
-              driveRef: '02. Dados > 08. Big Data Avançado - Teoria.pdf',
-              fgvTip: 'Clássico FGV: qual operação dispara execução (action: collect/count/save) vs transformação lazy (map/filter), e por que reduceByKey evita shuffle excessivo.'
-            }
-          ]
-        },
-        {
-          id: 'bacen-42',
-          blockLabel: 'Bloco 42',
-          topicTitle: '[D3] APIs REST/GraphQL, JSON/XML & Scraping + ETL × ELT & Parquet',
-          type: 'normal',
-          workItems: [
-            { id: 'w1', html: '18q D3 (D+1): Spark (lazy/shuffle/skew) e Hadoop/HDFS/YARN/Hive (FGV).', curva: 'A', qCount: 19 },
-            { id: 'w2', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Tipos textuais e reescrita.', curva: 'A', qCount: 39 }
-          ],
-          homeItems: [
-            {
-              id: 'h1',
-              html: '<strong>Manhã · D3 — APIs & Integração (Fast-Track Dev):</strong> <strong>APIs REST</strong> (métodos, idempotência GET/PUT/DELETE × POST, status 2xx/4xx/5xx, 401×403), <strong>GraphQL</strong> (over/underfetching), formatos <strong>CSV, JSON e XML</strong> e <strong>Web Scraping</strong>.',
-              curva: 'A',
-              qCount: 15,
-              syncKey: 'dev-apis-ed',
-              driveRef: '07. Eng. SW > 03. Web Services + 07. Web Scraping'
-            },
-            {
-              id: 'h2',
-              html: '<strong>Noite · D3 — ETL × ELT & Formatos Analíticos (Parquet):</strong> Extração, transformação, carga, staging, validação e reconciliação; <strong>ETL vs ELT</strong>; <strong>Apache Parquet</strong> (armazenamento colunar, compressão, predicate pushdown e particionamento de arquivos).',
-              curva: 'B',
-              qCount: 6,
-              driveRef: '02. Dados > 09. Pipeline de Dados - Teoria.pdf',
-              fgvTip: 'Parquet tem 0q na amostra FGV, mas é trivial e cai fácil em discursiva de Lakehouse/Spark (colunar = lê só as colunas do SELECT!).'
-            }
-          ]
-        },
-        {
-          id: 'bacen-43',
-          blockLabel: 'Bloco 43',
-          topicTitle: '[D3] Streaming, Apache Kafka & Lambda×Kappa + Apache Airflow & CDC',
-          type: 'normal',
-          workItems: [
-            { id: 'w1', html: '15q D3 (D+1): APIs REST/GraphQL, JSON/XML, Scraping e ETL×ELT (FGV).', curva: 'A', qCount: 15, relatedSyncKey: 'dev-apis-ed' },
-            { id: 'w2', html: '<strong>Almoço · G3 RLM FGV:</strong> 10q de Aritmética e Porcentagem.', curva: 'A', qCount: 15 }
-          ],
-          homeItems: [
-            {
-              id: 'h1',
-              html: '<strong>Manhã · D3 — Streaming & Apache Kafka:</strong> Pipelines em lote vs tempo real/streaming; mensageria pub/sub, filas × tópicos; <strong>Apache Kafka</strong> (brokers, tópicos, <strong>partições, offsets, consumer groups</strong>, retenção) e <strong>Arquiteturas Lambda × Kappa</strong>.',
-              curva: 'E',
-              qCount: 9,
-              driveRef: '07. Eng. SW > 05. Arq. Eventos (+ resumo Kafka)',
-              fgvTip: '9q recentes na FGV + Aposta Discursiva #6! No Kafka, ordem só é garantida DENTRO de cada partição.'
-            },
-            {
-              id: 'h2',
-              html: '<strong>Noite · D3 — Apache Airflow & CDC:</strong> Orquestração, agendamento e dependências; <strong>Apache Airflow</strong> (DAGs, Tasks, Operators, Sensors, XComs, Schedules, Retries, Backfill); <strong>CDC (captura de alterações log-based)</strong>, idempotência e resiliência.',
-              curva: 'E',
-              qCount: 1,
-              driveRef: '02. Dados > 09. Pipeline de Dados (+ resumo Airflow/CDC)',
-              fgvTip: 'Caiu na CGE-SP 2025! Saiba o que é idempotência em pipeline (reprocessar o mesmo lote não gera duplicidade!).'
-            }
-          ]
-        },
-        {
-          id: 'bacen-44',
-          blockLabel: 'Bloco 44',
-          topicTitle: '[D3] Observabilidade de Pipelines (Logs, Métricas/PromQL, Traces) & DataOps',
-          type: 'normal',
-          workItems: [
-            { id: 'w1', html: '15q D3 (D+1): Kafka, Streaming, Lambda×Kappa, Airflow e CDC (FGV).', curva: 'E', qCount: 9 },
-            { id: 'w2', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Inferência e conectores.', curva: 'A', qCount: 9 },
-            { id: 'w3', html: '10q Revisão D+7 (D6 PLN, LLMs & RAG).' }
-          ],
-          homeItems: [
-            {
-              id: 'h1',
-              html: '<strong>Manhã · D3 — Observabilidade & DataOps:</strong> 3 pilares (<strong>Logs, Métricas e Traces</strong>), alertas, <strong>Prometheus/Grafana (PromQL e explosão de cardinalidade!)</strong>, repetição/backoff, recuperação, escalabilidade, disponibilidade e <strong>DataOps</strong>.',
-              curva: 'E',
-              qCount: 6,
-              syncKey: 'devops-iac-obs',
-              driveRef: '09. DevOps > 01. DevOps/CI-CD (+ resumo Observabilidade/DataOps)',
-              fgvTip: 'Observabilidade com PromQL/cardinalidade caiu 6 vezes na FGV em 2025–26! Evite labels de alta cardinalidade (ex.: user_id) em métricas.'
-            },
-            {
-              id: 'h2',
-              html: '<strong>Noite · Revisão D3 + Esqueleto Discursivo #6:</strong> 12q de Observabilidade/DataOps + rascunhar tópicos da Aposta #6 (Pipeline Pix: CDC + Kafka + Spark + idempotência + observabilidade).'
             }
           ]
         }
@@ -1453,11 +1456,66 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-45',
           blockLabel: 'Bloco 45',
+          topicTitle: '[D8] Análise de Cenários, Multicritério & Decisão (Comece por aqui!) + Planejamento Estratégico & Indicadores',
+          type: 'normal',
+          workItems: [
+            { id: 'w1', html: '20q D3 (D+1): Computação em Nuvem (IaaS/PaaS/SaaS, serverless, Multi-AZ) — FGV.', curva: 'A', qCount: 27, relatedSyncKey: 'cloud-virt' },
+            { id: 'w2', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Interpretação e norma.', curva: 'A', qCount: 39 }
+          ],
+          homeItems: [
+            {
+              id: 'h1',
+              html: '<strong>Manhã · D8 — Inteligência de Decisão & Multicritério (Comece por aqui!):</strong> Estruturação/decomposição de problemas, tradução de negócio em perguntas analíticas, hipóteses/premissas/restrições; <strong>análise de cenários, sensibilidade e alternativas; Análise Multicritério (AHP/TOPSIS)</strong>; <strong>análises preditiva e prescritiva</strong>; decisão sob risco e incerteza; priorização de casos de uso e documentação.',
+              curva: 'N',
+              qCount: 0,
+              noDrivePdf: true,
+              fgvTip: '0 questões na amostra FGV — ótimo arcabouço conceitual para estruturar respostas da Prova Discursiva!'
+            },
+            {
+              id: 'h2',
+              html: '<strong>Noite · D8 — Planejamento Estratégico & Indicadores:</strong> Missão/visão/valores, <strong>Matriz SWOT</strong> (interno × externo), <strong>Balanced Scorecard — BSC (4 perspectivas: Financeira, Clientes, Processos Internos, Aprendizado/Crescimento)</strong>, <strong>OKR × KPI</strong> e monitoramento de indicadores.',
+              curva: 'A',
+              qCount: 6,
+              noDrivePdf: true,
+              fgvTip: 'BSC/OKR/KPI já foi discursiva da FGV no TCE-PE!'
+            }
+          ]
+        },
+        {
+          id: 'bacen-46',
+          blockLabel: 'Bloco 46',
+          topicTitle: 'Bloco Estendido: [D8] Pesquisa Operacional & Contexto BCB + Adm. Pública, Políticas Públicas & LAI',
+          type: 'weekend',
+          workItems: [
+            { id: 'w1', html: '<strong>Manhã (2h30):</strong> 15q D8 (BSC/SWOT/OKR + PO) + 15q G4 (Revisão Leis 8.429/12.846/8.112) — FGV.', curva: 'A' },
+            { id: 'w2', html: '12q G2 Inglês FGV (Vocabulário e T/F).', curva: 'A', qCount: 32 }
+          ],
+          homeItems: [
+            {
+              id: 'h1',
+              html: '<strong>Tarde · D8 — Pesquisa Operacional & Aplicações no BCB:</strong> <strong>PO</strong> (Programação Linear, função objetivo/restrições/Simplex, teoria das filas, simulação Monte Carlo); <strong>aplicações de dados e IA em supervisão, regulação, fiscalização, riscos, estabilidade financeira no BCB</strong> e cultura orientada a dados / gestão da mudança.',
+              curva: 'B',
+              qCount: 4,
+              noDrivePdf: true
+            },
+            {
+              id: 'h2',
+              html: '<strong>Tarde · D8 — Adm. Pública, Políticas Públicas & LAI:</strong> <strong>Accountability (horizontal/vertical/societal)</strong>, NPM × governança pública, gestão por resultados e valor público; <strong>ciclo de políticas públicas, eficácia × eficiência × efetividade</strong>; <strong>LAI (Lei 12.527: prazo 20+10d, sigilo 25/15/5 anos)</strong>.',
+              curva: 'A',
+              qCount: 23,
+              noDrivePdf: true,
+              fgvTip: 'Adm. Pública (13q) + Políticas Públicas (5q) + LAI (5q) = 23q! Na LAI: Ultrassecreta 25 anos, Secreta 15, Reservada 5.'
+            }
+          ]
+        },
+        {
+          id: 'bacen-47',
+          blockLabel: 'Bloco 47',
           topicTitle: '[D8] Gestão de Projetos pt. 1 & pt. 2 (PMBOK, EAP, Caminho Crítico & CPI/SPI — 45% de D8!)',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '15q D3 (D+1): Observabilidade, PromQL e DataOps (FGV).', curva: 'E', qCount: 6, relatedSyncKey: 'devops-iac-obs' },
-            { id: 'w2', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Interpretação e norma.', curva: 'A', qCount: 39 }
+            { id: 'w1', html: '18q D8 (D+1): Administração Pública, Políticas Públicas, LAI e PO (FGV).', curva: 'A', qCount: 23 },
+            { id: 'w2', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Reescrita e coesão.', curva: 'A', qCount: 37 }
           ],
           homeItems: [
             {
@@ -1479,18 +1537,18 @@ window.BACEN_SCHEDULE_DATA = {
           ]
         },
         {
-          id: 'bacen-46',
-          blockLabel: 'Bloco 46',
-          topicTitle: 'Bloco Estendido: [D8] Scrum/Ágil + Governo Digital + Gerenciamento de Processos (BPM/BPMN)',
-          type: 'weekend',
+          id: 'bacen-48',
+          blockLabel: 'Bloco 48',
+          topicTitle: '[D8] Gestão de Projetos pt. 3 (Scrum) + Governo Digital/ePING + Gestão de Riscos (COSO)',
+          type: 'normal',
           workItems: [
-            { id: 'w1', html: '<strong>Manhã (2h30):</strong> 25q D8 (PMBOK, EAP, Caminho Crítico e CPI/SPI) — FGV.', curva: 'A', qCount: 41 },
-            { id: 'w2', html: '12q G4 (Revisão Leis 8.429/12.846/8.112).', curva: 'A', qCount: 29 }
+            { id: 'w1', html: '20q D8 (D+1): PMBOK, EAP, Caminho Crítico e CPI/SPI (FGV).', curva: 'A', qCount: 41 },
+            { id: 'w2', html: '<strong>Almoço · G3 RLM FGV:</strong> 10q de Contagem e Probabilidade.', curva: 'A', qCount: 15 }
           ],
           homeItems: [
             {
               id: 'h1',
-              html: '<strong>Tarde · D8 — Scrum/Ágil & Governo Digital:</strong> <strong>Scrum</strong> (PO, Scrum Master, Developers; Product/Sprint Backlog, Incremento; Sprint, Planning, Daily, Review, Retro), Kanban/WIP, Ágil × Preditivo + <strong>Governo Digital (Lei 14.129/21, interoperabilidade/ePING)</strong>.',
+              html: '<strong>Manhã · D8 — Scrum/Ágil & Governo Digital:</strong> <strong>Scrum</strong> (PO, Scrum Master, Developers; Product/Sprint Backlog, Incremento; Sprint, Planning, Daily, Review, Retro), Kanban/WIP, Ágil × Preditivo + <strong>Governo Digital (Lei 14.129/21, interoperabilidade/ePING)</strong>.',
               curva: 'A',
               qCount: 47,
               syncKey: 'gov-pmbok-digital',
@@ -1498,63 +1556,7 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Tarde · D8 — BPM & BPMN:</strong> Ciclo BPM, mapeamento <strong>AS-IS × TO-BE</strong>, cadeia de valor; <strong>BPMN</strong> (eventos início/intermediário/fim, <strong>gateways exclusivo XOR, inclusivo OR, paralelo AND</strong>, pools/lanes, fluxo de sequência × mensagem).',
-              curva: 'A',
-              qCount: 8,
-              driveRef: '07. Eng. SW > 06. BPM e BPMN - Teoria.pdf',
-              fgvTip: 'Pegadinha FGV: linha tracejada com seta aberta = fluxo de MENSAGEM (entre pools diferentes); linha contínua = fluxo de SEQUÊNCIA.'
-            }
-          ]
-        },
-        {
-          id: 'bacen-47',
-          blockLabel: 'Bloco 47',
-          topicTitle: '[D8] Administração Pública (Accountability/Governança) + Planejamento Estratégico (BSC/SWOT/OKR)',
-          type: 'normal',
-          workItems: [
-            { id: 'w1', html: '15q D8 (D+1): Scrum, Governo Digital e BPM/BPMN (FGV).', curva: 'A', qCount: 14, relatedSyncKey: 'gov-pmbok-digital' },
-            { id: 'w2', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Vocabulário e T/F.', curva: 'A', qCount: 32 }
-          ],
-          homeItems: [
-            {
-              id: 'h1',
-              html: '<strong>Manhã · D8 — Administração Pública & Governança:</strong> Modelos patrimonialista, burocrático e gerencial (<strong>NPM × Governança Pública</strong>), <strong>accountability (horizontal, vertical e societal)</strong>, participação social, <strong>gestão por resultados e geração de valor público</strong>.',
-              curva: 'A',
-              qCount: 13,
-              noDrivePdf: true,
-              fgvTip: '2º maior bloco de D8 (13q)! Accountability horizontal = freios/contrapesos entre órgãos (TCU/MP/Judiciário); vertical = eleições/cidadãos.'
-            },
-            {
-              id: 'h2',
-              html: '<strong>Noite · D8 — Planejamento Estratégico & Indicadores:</strong> Missão/visão/valores, <strong>Matriz SWOT</strong> (forças/fraquezas internas × oportunidades/ameaças externas), <strong>Balanced Scorecard — BSC (4 perspectivas: Financeira, Clientes, Processos Internos, Aprendizado/Crescimento)</strong>, <strong>OKR × KPI</strong> e monitoramento.',
-              curva: 'A',
-              qCount: 6,
-              noDrivePdf: true,
-              fgvTip: 'BSC/OKR/KPI já foi discursiva da FGV no TCE-PE!'
-            }
-          ]
-        },
-        {
-          id: 'bacen-48',
-          blockLabel: 'Bloco 48',
-          topicTitle: '[D8] Políticas Públicas & Transparência (LAI) + Gestão de Riscos (COSO) & Cultura de Dados',
-          type: 'normal',
-          workItems: [
-            { id: 'w1', html: '15q D8 (D+1): Administração Pública, accountability, BSC, SWOT e OKR (FGV).', curva: 'A', qCount: 19 },
-            { id: 'w2', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Reescrita e coesão.', curva: 'A', qCount: 37 }
-          ],
-          homeItems: [
-            {
-              id: 'h1',
-              html: '<strong>Manhã · D8 — Políticas Públicas & LAI:</strong> Ciclo de políticas públicas (agenda, formulação, implementação, monitoramento, avaliação baseada em evidências), <strong>eficácia (meta) × eficiência (recursos) × efetividade (impacto)</strong>; <strong>LAI (Lei 12.527/11: prazo 20+10 dias; sigilo 25/15/5 anos)</strong> e controle.',
-              curva: 'B',
-              qCount: 10,
-              noDrivePdf: true,
-              fgvTip: 'LAI prazos obrigatórios: Ultrassecreta = 25 anos, Secreta = 15 anos, Reservada = 5 anos; resposta em 20 dias (+10 prorrogáveis).'
-            },
-            {
-              id: 'h2',
-              html: '<strong>Noite · D8 — Gestão de Riscos & Cultura Orientada a Dados:</strong> Risco <strong>inerente × residual</strong>, apetite/tolerância, <strong>COSO ERM e Modelo das 3 Linhas</strong>; <strong>cultura orientada a dados (data-driven), colaboração multidisciplinar e gestão da mudança</strong>.',
+              html: '<strong>Noite · D8 — Gestão de Riscos:</strong> Risco <strong>inerente × residual</strong>, apetite/tolerância, resposta a riscos, <strong>COSO ERM e Modelo das 3 Linhas</strong>.',
               curva: 'C',
               qCount: 3,
               noDrivePdf: true
@@ -1564,27 +1566,24 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-49',
           blockLabel: 'Bloco 49',
-          topicTitle: '[D8] Inteligência de Decisão, Análise Multicritério, Pesquisa Operacional & Contexto BCB',
+          topicTitle: '[D8] Gerenciamento de Processos (BPM/BPMN) + Revisão Consolidada D8',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '15q D8 (D+1): Políticas Públicas, LAI e Gestão de Riscos/COSO (FGV).', curva: 'B', qCount: 10 },
-            { id: 'w2', html: '<strong>Almoço · G3 RLM FGV:</strong> 10q de Contagem e Probabilidade.', curva: 'A', qCount: 15 }
+            { id: 'w1', html: '15q D8 (D+1): Scrum, Governo Digital e Gestão de Riscos/COSO (FGV).', curva: 'A', qCount: 14, relatedSyncKey: 'gov-pmbok-digital' },
+            { id: 'w2', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Vocabulário e conectores.', curva: 'A', qCount: 18 }
           ],
           homeItems: [
             {
               id: 'h1',
-              html: '<strong>Manhã · D8 — Inteligência de Decisão & Multicritério:</strong> Estruturação/decomposição de problemas, tradução de negócio em perguntas analíticas, hipóteses/premissas/restrições; análise de cenários e sensibilidade; <strong>Análise Multicritério (AHP/TOPSIS)</strong>; <strong>análises preditiva e prescritiva</strong>; decisão sob risco e incerteza; priorização de casos de uso e documentação.',
-              curva: 'N',
-              qCount: 0,
-              noDrivePdf: true,
-              fgvTip: '0 questões na amostra FGV — ótimo arcabouço conceitual para estruturar respostas da Prova Discursiva!'
+              html: '<strong>Manhã · D8 — BPM & BPMN:</strong> Ciclo BPM, mapeamento <strong>AS-IS × TO-BE</strong>, cadeia de valor; <strong>BPMN</strong> (eventos início/intermediário/fim, <strong>gateways exclusivo XOR, inclusivo OR, paralelo AND</strong>, pools/lanes, fluxo de sequência × mensagem).',
+              curva: 'A',
+              qCount: 8,
+              driveRef: '07. Eng. SW > 06. BPM e BPMN - Teoria.pdf',
+              fgvTip: 'Pegadinha FGV: linha tracejada com seta aberta = fluxo de MENSAGEM (entre pools diferentes); linha contínua = fluxo de SEQUÊNCIA.'
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D8 — Pesquisa Operacional & Aplicações no BCB:</strong> <strong>PO</strong> (Programação Linear, função objetivo/restrições/Simplex, teoria das filas, simulação Monte Carlo); <strong>uso de dados e IA em supervisão, regulação, fiscalização, riscos, estabilidade financeira e políticas públicas no BCB</strong>.',
-              curva: 'B',
-              qCount: 4,
-              noDrivePdf: true
+              html: '<strong>Noite · Fixação D8:</strong> 15q FGV de BPM/BPMN + revisão das contas de Caminho Crítico e CPI/SPI.'
             }
           ]
         },
@@ -1659,7 +1658,7 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-53',
           blockLabel: 'Bloco 53',
-          topicTitle: 'Bloco Estendido: [D7] Governança (DAMA-DMBOK/MDM) + Governança de Modelos & IA Responsável',
+          topicTitle: 'Bloco Estendido: [D7] Governança (DAMA-DMBOK/MDM) + Segurança Base & Criptografia (CIDAN/OCSP)',
           type: 'weekend',
           workItems: [
             { id: 'w1', html: '<strong>Manhã (2h30):</strong> 15q D7 (Anonimização/Privacidade/Qualidade) + 15q Revisão D+7 (D3 Nuvem/Spark/Kafka).', curva: 'B', relatedSyncKey: 'lgpd-avancado' },
@@ -1668,7 +1667,7 @@ window.BACEN_SCHEDULE_DATA = {
           homeItems: [
             {
               id: 'h1',
-              html: '<strong>Tarde · D7 — DAMA-DMBOK & Governança de Dados:</strong> Princípios, estruturas e comitês; papéis (<strong>data owner, data steward, custodiante e usuário</strong>); fundamentos do <strong>DAMA-DMBOK</strong>; <strong>dados mestres e de referência (MDM)</strong>, catálogo/glossário/linhagem, ciclo de vida e produtos de dados.',
+              html: '<strong>Tarde · D7 — DAMA-DMBOK & Governança de Dados (Comece por aqui!):</strong> Princípios, estruturas e comitês; papéis (<strong>data owner, data steward, custodiante e usuário</strong>); fundamentos do <strong>DAMA-DMBOK</strong>; <strong>dados mestres e de referência (MDM)</strong>, catálogo/glossário/linhagem, ciclo de vida e produtos de dados.',
               curva: 'B',
               qCount: 6,
               driveRef: '02. Dados > 06. Governança e Gestão de Dados - Teoria.pdf',
@@ -1676,32 +1675,31 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Tarde · D7 — Governança de Modelos & IA Responsável:</strong> <strong>Risco de modelos</strong>, documentação (model cards), validação independente, monitoramento e prestação de contas; <strong>Ética e IA Responsável</strong> (justiça, equidade, não discriminação, transparência, explicabilidade ≠ responsabilidade, supervisão humana, <strong>Avaliação de Impacto Algorítmico</strong>).',
-              curva: 'E',
-              qCount: 1,
-              driveRef: '03. IA/ML > 04. Ética na IA - Teoria.pdf',
-              fgvTip: 'IA Responsável ≠ Explicável caiu na RFB 2023; Governança/risco de modelos tem 0q históricas mas compõe a Aposta Discursiva #8.'
+              html: '<strong>Tarde · D7 — Segurança Base & Criptografia:</strong> <strong>CIDAN</strong> (confidencialidade, integridade, disponibilidade, autenticidade, não repúdio), classificação da informação; <strong>criptografia simétrica (AES) × assimétrica (RSA/ECC), envelope digital, hash (SHA-256), assinatura digital, certificados (OCSP × LCR)</strong> e gestão de chaves/segredos.',
+              curva: 'A',
+              qCount: 11,
+              syncKey: 'seg-cripto-pki',
+              driveRef: '06. Segurança > 01. Segurança da Informação - Teoria.pdf',
+              fgvTip: 'Criptografia/PKI foi discursiva no TCE-PA 2024! Assinar = chave PRIVADA do remetente; Cifrar = chave PÚBLICA do destinatário; OCSP = consulta online.'
             }
           ]
         },
         {
           id: 'bacen-54',
           blockLabel: 'Bloco 54',
-          topicTitle: '[D7] Criptografia, Hash & Certificados (OCSP/LCR) + Segurança de APIs, Pipelines, Nuvem & Cadeia',
+          topicTitle: '[D7] IAM (RBAC/ABAC/Segregação) & Zero Trust + Segurança de APIs, Pipelines, Nuvem & Cadeia',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '15q D7 (D+1): DAMA-DMBOK, Qualidade de Dados e IA Responsável (FGV).', curva: 'B', qCount: 6 },
+            { id: 'w1', html: '15q D7 (D+1): DAMA-DMBOK + CIDAN/Criptografia/Hash/OCSP×LCR (FGV).', curva: 'A', qCount: 17, relatedSyncKey: 'seg-cripto-pki' },
             { id: 'w2', html: '<strong>Almoço · G3 RLM FGV:</strong> 10q de Lógica e Sequências.', curva: 'A', qCount: 10 }
           ],
           homeItems: [
             {
               id: 'h1',
-              html: '<strong>Manhã · D7 — Segurança Base & Criptografia:</strong> <strong>CIDAN</strong> (confidencialidade, integridade, disponibilidade, autenticidade, não repúdio), classificação da informação; <strong>criptografia simétrica (AES) × assimétrica (RSA/ECC), envelope digital, hash (SHA-256), assinatura digital, certificados (OCSP × LCR)</strong> e gestão de chaves/segredos.',
+              html: '<strong>Manhã · D7 — IAM & Zero Trust:</strong> Gestão de identidades e acessos, <strong>RBAC × ABAC, princípio do privilégio mínimo, segregação de funções</strong> e arquitetura <strong>Zero Trust (NIST SP 800-207: nunca confie, sempre verifique)</strong>.',
               curva: 'A',
-              qCount: 11,
-              syncKey: 'seg-cripto-pki',
-              driveRef: '06. Segurança > 01. Segurança da Informação - Teoria.pdf',
-              fgvTip: 'Criptografia/PKI foi discursiva no TCE-PA 2024! Assinar = chave PRIVADA do remetente; Cifrar = chave PÚBLICA do destinatário; OCSP = consulta online.'
+              qCount: 9,
+              driveRef: '06. Segurança > 04. IAM · 05. Zero Trust - Teoria.pdf'
             },
             {
               id: 'h2',
@@ -1715,27 +1713,28 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-55',
           blockLabel: 'Bloco 55',
-          topicTitle: '[D7] IAM, Segregação & Zero Trust (NIST 800-207) + ISO 27001/27002/27005, Continuidade & Incidentes',
+          topicTitle: '[D7] ISO/IEC 27001, 27002 e 27005 & Continuidade + Governança de Modelos & IA Responsável',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '15q D7 (D+1): CIDAN, Criptografia, Hash, OCSP×LCR e Segurança em Nuvem/Pipelines (FGV).', curva: 'A', qCount: 19, relatedSyncKey: 'seg-cripto-pki' },
+            { id: 'w1', html: '15q D7 (D+1): IAM (RBAC/ABAC), Zero Trust e Segurança em Nuvem/Pipelines (FGV).', curva: 'A', qCount: 17 },
             { id: 'w2', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Conectores e inferência.', curva: 'A', qCount: 9 }
           ],
           homeItems: [
             {
               id: 'h1',
-              html: '<strong>Manhã · D7 — IAM & Zero Trust:</strong> Gestão de identidades e acessos, <strong>RBAC × ABAC, princípio do privilégio mínimo, segregação de funções</strong> e arquitetura <strong>Zero Trust (NIST SP 800-207: nunca confie, sempre verifique)</strong>.',
-              curva: 'A',
-              qCount: 9,
-              driveRef: '06. Segurança > 04. IAM · 05. Zero Trust - Teoria.pdf'
-            },
-            {
-              id: 'h2',
-              html: '<strong>Noite · D7 — ISO 27001/27002/27005, Continuidade & Incidentes:</strong> SGSI (<strong>ISO 27001</strong>), controles (<strong>ISO 27002</strong>), riscos (<strong>ISO 27005</strong>), <strong>cópias de segurança, continuidade de negócios (BCP/DRP) e resposta a incidentes</strong>.',
+              html: '<strong>Manhã · D7 — ISO 27001/27002/27005, Continuidade & Incidentes:</strong> SGSI (<strong>ISO 27001</strong>), controles (<strong>ISO 27002</strong>), riscos (<strong>ISO 27005</strong>), <strong>cópias de segurança, continuidade de negócios (BCP/DRP) e resposta a incidentes</strong>.',
               curva: 'A',
               qCount: 13,
               syncKey: 'seg-iso-iam-zt',
               driveRef: '06. Segurança > 03. Continuidade · 07. ISO 27001/2 · 08. ISO 27005 · 09. Incidentes'
+            },
+            {
+              id: 'h2',
+              html: '<strong>Noite · D7 — Governança de Modelos & IA Responsável:</strong> <strong>Risco de modelos</strong>, documentação (model cards), validação independente, monitoramento e prestação de contas; <strong>Ética e IA Responsável</strong> (justiça, equidade, não discriminação, transparência, explicabilidade ≠ responsabilidade, supervisão humana, <strong>Avaliação de Impacto Algorítmico</strong>).',
+              curva: 'E',
+              qCount: 1,
+              driveRef: '03. IA/ML > 04. Ética na IA - Teoria.pdf',
+              fgvTip: 'IA Responsável ≠ Explicável caiu na RFB 2023; Governança/risco de modelos tem 0q históricas mas compõe a Aposta Discursiva #8.'
             }
           ]
         },
@@ -1783,7 +1782,7 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-58',
           blockLabel: 'Bloco 58',
-          topicTitle: '[D5] Percepção Visual (Gestalt), Gráficos & Storytelling + Ferramentas BI & Painéis',
+          topicTitle: '[D5] Seleção de Gráficos & Percepção Visual (Gestalt) + Conceitos & Ferramentas de BI',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '15q D5 (D+1): EDA (ausentes, outliers, Min-Max×Z-Score) — FGV.', curva: 'A', qCount: 10 },
@@ -1792,16 +1791,16 @@ window.BACEN_SCHEDULE_DATA = {
           homeItems: [
             {
               id: 'h1',
-              html: '<strong>Manhã · D5 — Visualização & Storytelling:</strong> <strong>Princípios Gestalt</strong> (proximidade, semelhança, fechamento), <strong>seleção de gráficos</strong> (estatísticos, temporais e <strong>geográficos</strong>), escalas/eixos (evitar eixo Y truncado em barras!), cores/acessibilidade (daltonismo), prevenção de distorções, <strong>Storytelling com dados</strong> e comunicação de riscos/incertezas.',
+              html: '<strong>Manhã · D5 — Seleção de Gráficos & Percepção Visual:</strong> <strong>Princípios Gestalt</strong> (proximidade, semelhança, fechamento), <strong>seleção de gráficos</strong> (estatísticos, temporais e <strong>geográficos</strong>), escalas/eixos (evitar eixo Y truncado em barras!), cores/rótulos/destaques, acessibilidade (daltonismo) e prevenção de distorções.',
               curva: 'A',
               qCount: 5,
               noDrivePdf: true
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D5 — Conceitos de BI, Ferramentas & Tipos de Painéis:</strong> Self-service BI, <strong>Superset, Metabase, Excel e Power Query</strong>; <strong>painéis operacionais, táticos, executivos e estratégicos</strong>, interatividade/filtros/detalhamento (drill-through), <strong>carga cognitiva</strong> e avaliação crítica de produtos analíticos.',
+              html: '<strong>Noite · D5 — Conceitos & Ferramentas de BI:</strong> Self-service BI, <strong>Superset, Metabase, Excel e Power Query</strong>; modelagem analítica e interatividade/filtros/detalhamento (drill-through).',
               curva: 'A',
-              qCount: 7,
+              qCount: 6,
               driveRef: '02. Dados > 02. Business Intelligence - Teoria.pdf'
             }
           ]
@@ -1809,47 +1808,47 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-59',
           blockLabel: 'Bloco 59',
-          topicTitle: '[D5] Power BI & DAX (Medidas, Colunas Calculadas, CALCULATE & Time Intelligence)',
+          topicTitle: '[D5] Power BI & DAX (Medidas, Colunas Calculadas, CALCULATE) + Storytelling com Dados & Painéis',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '15q D5 (D+1): Visualização/Gestalt, Storytelling e Ferramentas BI (FGV).', curva: 'A', qCount: 11 },
+            { id: 'w1', html: '15q D5 (D+1): Seleção de gráficos/Gestalt e Ferramentas BI (FGV).', curva: 'A', qCount: 11 },
             { id: 'w2', html: '<strong>Almoço · G3 RLM FGV:</strong> 10q de Porcentagem e Proporcionalidade.', curva: 'A', qCount: 15 }
           ],
           homeItems: [
             {
               id: 'h1',
-              html: '<strong>Manhã · D5 — Power BI:</strong> Modelagem em estrela no Power BI, relacionamentos (cardinalidade/direção de filtro), visuais, filtros/segmentação e publicação no Power BI Service.',
+              html: '<strong>Manhã · D5 — Power BI & DAX:</strong> Modelagem em estrela, relacionamentos, visuais e publicação; <strong>DAX: Medidas (contexto de filtro) × Colunas Calculadas (contexto de linha)</strong>, <strong><code>SUM</code> × <code>SUMX</code>, <code>CALCULATE</code>, <code>FILTER</code>, <code>ALL</code>, <code>RELATED</code> e Time Intelligence</strong>.',
               curva: 'B',
               qCount: 4,
-              noDrivePdf: true
+              noDrivePdf: true,
+              fgvTip: 'Power BI teve 4q (Curva B) e DAX 0q na amostra FGV, mas ambos explícitos no edital! SUM soma coluna; SUMX itera linha a linha; CALCULATE altera contexto de filtro.'
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D5 — DAX:</strong> <strong>Medidas (contexto de filtro, dinâmicas) × Colunas Calculadas (contexto de linha, consomem RAM)</strong>; <strong><code>SUM</code> × <code>SUMX</code>, <code>CALCULATE</code>, <code>FILTER</code>, <code>ALL</code>, <code>RELATED</code> e Time Intelligence (`TOTALYTD`/`SAMEPERIODLASTYEAR`)</strong>.',
-              curva: 'N',
-              qCount: 0,
-              noDrivePdf: true,
-              fgvTip: '0 questões históricas FGV, mas explícito no edital! Decore: SUM soma coluna; SUMX itera linha a linha; CALCULATE altera o contexto de filtro.'
+              html: '<strong>Noite · D5 — Storytelling com Dados & Desenho de Painéis:</strong> <strong>Painéis operacionais, táticos, executivos e estratégicos</strong>, <strong>carga cognitiva</strong>, comunicação de resultados, riscos, limitações e incertezas para públicos técnicos e executivos e avaliação crítica de produtos analíticos.',
+              curva: 'C',
+              qCount: 1,
+              noDrivePdf: true
             }
           ]
         },
         {
           id: 'bacen-60',
           blockLabel: 'Bloco 60',
-          topicTitle: 'Bloco Estendido: [D2] Python Puro, POO/Funcional & Stack Dados (pandas, NumPy, SciPy, statsmodels, sklearn)',
+          topicTitle: 'Bloco Estendido: [D2] Lógica/Algoritmos/Python Puro (Comece por aqui!) + Python Stack Dados (pandas, NumPy, SciPy, statsmodels, sklearn)',
           type: 'weekend',
           workItems: [
-            { id: 'w1', html: '<strong>Manhã (2h30):</strong> 20q D2 Fast-Track Python (saída de código Python puro + pandas/NumPy/sklearn) — FGV.', curva: 'A', qCount: 26 },
-            { id: 'w2', html: '10q D5 (Power BI) + 10q G1 Português FGV.', curva: 'B', qCount: 4 }
+            { id: 'w1', html: '<strong>Manhã (2h30):</strong> 20q D2 Fast-Track Python (Algoritmos + Python puro + pandas/NumPy/sklearn) — FGV.', curva: 'A', qCount: 26 },
+            { id: 'w2', html: '10q D5 (Power BI/Storytelling) + 10q G1 Português FGV.', curva: 'B', qCount: 4 }
           ],
           homeItems: [
             {
               id: 'h1',
-              html: '<strong>Tarde · D2 — Python Puro, POO & Funcional (Fast-Track Dev):</strong> Estruturas de dados (list/dict/set/tuple), compreensão de listas, funções/módulos/pacotes, <strong>POO e Programação Funcional (`map`/`filter`/`lambda`)</strong>, arquivos, consumo de APIs, exceções, depuração e otimização.',
+              html: '<strong>Tarde · D2 — Lógica, Algoritmos & Python Puro (Comece por aqui!):</strong> <strong>Algoritmos, complexidade Big-O, busca (binária O(log n)), ordenação e hashing</strong>; estruturas de dados, compreensão de listas, funções/módulos/pacotes, <strong>POO e Programação Funcional (`map`/`filter`/`lambda`)</strong>, arquivos, APIs, exceções e depuração.',
               curva: 'A',
-              qCount: 17,
+              qCount: 19,
               driveRef: '05. Programação > 02. Python - Teoria.pdf',
-              fgvTip: 'Python puro tem 12q (e discursiva TCE-PA 2024 & TJDFT 2022); POO/Funcional tem 5q (Curva C).'
+              fgvTip: 'Python puro (12q + discursivas TCE-PA 2024 e TJDFT 2022) + Algoritmos/Hash (7q) + POO/Funcional (5q).'
             },
             {
               id: 'h2',
@@ -1867,7 +1866,7 @@ window.BACEN_SCHEDULE_DATA = {
           topicTitle: '[D2] Linguagem R Completa (tidyverse, data.table, ggplot2, Shiny & ML — Lacuna Crítica de Dev!)',
           type: 'normal',
           workItems: [
-            { id: 'w1', html: '15q D2 (D+1): Python puro e pandas/NumPy/sklearn (FGV).', curva: 'A', qCount: 26 },
+            { id: 'w1', html: '15q D2 (D+1): Algoritmos, Python puro e pandas/NumPy/sklearn (FGV).', curva: 'A', qCount: 26 },
             { id: 'w2', html: '<strong>Almoço · G2 Inglês FGV:</strong> 8q de Vocabulário e conectores.', curva: 'A', qCount: 18 }
           ],
           homeItems: [
@@ -1893,11 +1892,39 @@ window.BACEN_SCHEDULE_DATA = {
         {
           id: 'bacen-62',
           blockLabel: 'Bloco 62',
-          topicTitle: '[D2] Docker & Kubernetes (14q!) + Git, CI/CD, IaC & Algoritmos/Complexidade',
+          topicTitle: '[D2] Git, CI/CD & Testes (TDD/pytest/Qualidade de Dados) + Reprodutibilidade',
           type: 'normal',
           workItems: [
             { id: 'w1', html: '20q D2 (D+1): Linguagem R (dplyr, tidyr, data.table, ggplot2, Shiny) — FGV.', curva: 'A', qCount: 12, relatedSyncKey: 'dev-linguagens' },
             { id: 'w2', html: '<strong>Almoço · G1 Português FGV:</strong> 10q de Interpretação e reescrita.', curva: 'A', qCount: 39 }
+          ],
+          homeItems: [
+            {
+              id: 'h1',
+              html: '<strong>Manhã · D2 — Git, CI/CD & Testes:</strong> <strong>Git</strong> (commits, branches, merge × rebase, PR, code review, conflitos, <strong><code>git reset</code> × <code>git revert</code></strong>), CI/CD; <strong>Testes unitários, de integração, regressão e qualidade de dados</strong>, <strong>TDD</strong> e `pytest`.',
+              curva: 'A',
+              qCount: 16,
+              syncKey: 'engsw-testes-uml',
+              driveRef: '05.08 Git + 07.02 Testes de Software + 09.01 DevOps/CI-CD'
+            },
+            {
+              id: 'h2',
+              html: '<strong>Noite · D2 — Reprodutibilidade & Organização:</strong> <strong>Ambientes virtuais (`venv`/`conda`), fixação de dependências (`requirements.txt`/`lockfiles`), notebooks vs scripts modulares</strong>, sementes aleatórias (`random_state`), organização e documentação de projetos.',
+              curva: 'N',
+              qCount: 0,
+              noDrivePdf: true,
+              fgvTip: '0 questões históricas FGV — conceito direto e excelente ponto extra em discursivas de ML/engenharia.'
+            }
+          ]
+        },
+        {
+          id: 'bacen-63',
+          blockLabel: 'Bloco 63',
+          topicTitle: '[D2] Docker & Kubernetes (14q!) + Revisão Consolidada de D2',
+          type: 'normal',
+          workItems: [
+            { id: 'w1', html: '15q D2 (D+1): Git, CI/CD, Testes/TDD e Qualidade de Dados (FGV).', curva: 'A', qCount: 16, relatedSyncKey: 'engsw-testes-uml' },
+            { id: 'w2', html: '<strong>Almoço · G4 Legislação FGV:</strong> 10q de Revisão (8.429, 12.846 e 8.112).', curva: 'A', qCount: 29 }
           ],
           homeItems: [
             {
@@ -1911,38 +1938,7 @@ window.BACEN_SCHEDULE_DATA = {
             },
             {
               id: 'h2',
-              html: '<strong>Noite · D2 — Git, CI/CD & Algoritmos/ED:</strong> <strong>Git</strong> (commits, branches, merge × rebase, PR, code review, conflitos, <strong><code>git reset</code> × <code>git revert</code></strong>), CI/CD e IaC; <strong>algoritmos, complexidade Big-O, busca (binária O(log n)), ordenação e hashing</strong>.',
-              curva: 'B',
-              qCount: 13,
-              driveRef: '05.08 Git + 09.01 DevOps/CI-CD'
-            }
-          ]
-        },
-        {
-          id: 'bacen-63',
-          blockLabel: 'Bloco 63',
-          topicTitle: '[D2] Testes (TDD/pytest/Qualidade de Dados) + Reprodutibilidade, Ambientes & Notebooks',
-          type: 'normal',
-          workItems: [
-            { id: 'w1', html: '15q D2 (D+1): Docker/K8s, Git, CI/CD e Algoritmos/Hashing (FGV).', curva: 'A', qCount: 14, relatedSyncKey: 'devops-k8s-cicd' },
-            { id: 'w2', html: '<strong>Almoço · G4 Legislação FGV:</strong> 10q de Revisão (8.429, 12.846 e 8.112).', curva: 'A', qCount: 29 }
-          ],
-          homeItems: [
-            {
-              id: 'h1',
-              html: '<strong>Manhã · D2 — Testes & Qualidade:</strong> <strong>Testes unitários, de integração, regressão e testes de qualidade de dados</strong> (Great Expectations/asserções de schema/distribuição), <strong>TDD</strong> (Red-Green-Refactor), mocks/fixtures e `pytest`.',
-              curva: 'A',
-              qCount: 10,
-              syncKey: 'engsw-testes-uml',
-              driveRef: '07. Eng. SW > 02. Testes de Software - Teoria.pdf'
-            },
-            {
-              id: 'h2',
-              html: '<strong>Noite · D2 — Reprodutibilidade & Organização:</strong> <strong>Ambientes virtuais (`venv`/`conda`), fixação de dependências (`requirements.txt`/`lockfiles`), notebooks vs scripts modulares</strong>, sementes aleatórias (`random_state`), organização e documentação de projetos.',
-              curva: 'N',
-              qCount: 0,
-              noDrivePdf: true,
-              fgvTip: '0 questões históricas FGV — conceito direto e excelente ponto extra em discursivas de ML/engenharia.'
+              html: '<strong>Noite · Fixação D2:</strong> 15q FGV de Docker & Kubernetes + revisão geral do caderno de erros de D2 (R/Shiny + Pandas).'
             }
           ]
         },

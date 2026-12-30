@@ -351,6 +351,69 @@ body.theme-bacen .section-heading {
   border: 1px solid #cbd5e1;
 }
 
+.curva-tag.curva-e {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #d8b4fe;
+}
+
+.curva-tag.curva-n {
+  background: #e0e7ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+.bacen-legend-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-left: 4px solid #0f766e;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.bacen-legend-card summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #064e3b;
+}
+
+.bacen-legend-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--slate-200);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  font-size: 0.8rem;
+  color: var(--slate-700);
+}
+
+.legend-col strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--navy-900);
+}
+
+.legend-pills {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 8px;
+  align-items: center;
+}
+
+.legend-codes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 10px;
+}
+
+.legend-codes b {
+  color: #064e3b;
+}
+
 .emergente-tag {
   display: inline-flex;
   align-items: center;
@@ -528,6 +591,8 @@ body.theme-bacen .section-heading {
 .raiox-bar-fill.curva-a { background: #dc2626; }
 .raiox-bar-fill.curva-b { background: #d97706; }
 .raiox-bar-fill.curva-c { background: #64748b; }
+.raiox-bar-fill.curva-e { background: #7e22ce; }
+.raiox-bar-fill.curva-n { background: #4338ca; }
 
 .raiox-fgv-how {
   font-size: 0.81rem;
@@ -1906,6 +1971,7 @@ body.theme-bacen .section-heading {
   .two-col-grid,
   .simulados-grid,
   .raiox-bets-grid,
+  .bacen-legend-body,
   .worst-grid,
   .sync-overview-grid,
   .day-drawer-grid {

@@ -620,12 +620,34 @@
 
         if (it.curva) {
           const c = String(it.curva).toUpperCase();
-          const cLabel = c === 'A' ? '🔥 Curva A' : c === 'B' ? '⚡ Curva B' : '📌 Curva C';
-          badges.push(`<span class="curva-tag curva-${c.toLowerCase()}" title="Classificação auditada no Raio-X FGV (1.158 questões)">${cLabel}</span>`);
-        }
-
-        if (it.emergente) {
-          badges.push(`<span class="emergente-tag" title="Tópico emergente ou novidade explícita do Edital BCB 01/2026">✨ Emergente 2026</span>`);
+          const qSuffix = typeof it.qCount === 'number' ? ` · ${it.qCount}q` : '';
+          let cLabel = '';
+          let cClass = 'curva-c';
+          let cTitle = 'Frequência real auditada em 1.158 questões FGV (2022–2026)';
+          if (c === 'A') {
+            cLabel = `🔥 Curva A${qSuffix}`;
+            cClass = 'curva-a';
+            cTitle = 'Alta incidência real comprovada nas 1.158 questões FGV';
+          } else if (c === 'B') {
+            cLabel = `⚡ Curva B${qSuffix}`;
+            cClass = 'curva-b';
+            cTitle = 'Incidência média real comprovada nas 1.158 questões FGV';
+          } else if (c === 'C') {
+            cLabel = `📌 Curva C${qSuffix}`;
+            cClass = 'curva-c';
+            cTitle = 'Baixa incidência real comprovada nas 1.158 questões FGV';
+          } else if (c === 'E') {
+            cLabel = `✨ Emergente${qSuffix}`;
+            cClass = 'curva-e';
+            cTitle = 'Tópico recente / em alta nas provas 2024–2026 (ainda poucas questões históricas)';
+          } else if (c === 'N') {
+            cLabel = `🆕 Novo no Edital (0q)`;
+            cClass = 'curva-n';
+            cTitle = 'Explicitamente no Edital 01/2026, mas com 0 questões na amostra FGV (não é Curva A estatística)';
+          }
+          if (cLabel) {
+            badges.push(`<span class="curva-tag ${cClass}" title="${cTitle}">${cLabel}</span>`);
+          }
         }
 
         if (it.driveRef) {
@@ -678,8 +700,54 @@
       .join('');
   }
 
+  function renderBacenLegend() {
+    const box = document.getElementById('bacen-legend-box');
+    if (!box) return;
+    if (activeExam !== 'bacen') {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+    box.style.display = 'block';
+    box.innerHTML = `
+      <details class="bacen-legend-card">
+        <summary>ℹ️ Legenda rápida — Siglas (G1–G4 · D1–D8) e Selos de Frequência FGV (1.158q)</summary>
+        <div class="bacen-legend-body">
+          <div class="legend-col">
+            <strong>Selos nos cards (sem misturar estatística com palpite!):</strong>
+            <div class="legend-pills">
+              <span class="curva-tag curva-a">🔥 Curva A · Nq</span> <span>Alta incidência <strong>real</strong> na FGV (~70–80% da matéria)</span>
+              <span class="curva-tag curva-b">⚡ Curva B · Nq</span> <span>Incidência <strong>média real</strong> na FGV</span>
+              <span class="curva-tag curva-c">📌 Curva C · Nq</span> <span>Baixa incidência real na FGV</span>
+              <span class="curva-tag curva-e">✨ Emergente · Nq</span> <span>Poucas questões (2024–26), mas em forte alta (ex.: RAG, LLMs, PromQL)</span>
+              <span class="curva-tag curva-n">🆕 Novo no Edital (0q)</span> <span><strong>0 questões</strong> na amostra FGV — explícito no Edital 01/2026 (foco conceitual/discursiva)</span>
+            </div>
+          </div>
+          <div class="legend-col">
+            <strong>Siglas das 12 Disciplinas (peso na prova · meta acumulada nos 4 meses):</strong>
+            <div class="legend-codes">
+              <span><b>G1</b> Português (10 pts · 36h)</span>
+              <span><b>G2</b> Inglês (8 pts · 24h)</span>
+              <span><b>G3</b> RLM (6 pts · 21h)</span>
+              <span><b>G4</b> Legislação/Ética (6 pts · 18h)</span>
+              <span><b>D1</b> BD &amp; SQL (10 pts · 38h)</span>
+              <span><b>D2</b> Prog. Python/R/K8s (6 pts · 18h)</span>
+              <span><b>D3</b> Eng. de Dados (8 pts · 36h)</span>
+              <span><b>D4</b> Estatística/Econ. (10 pts · 72h)</span>
+              <span><b>D5</b> BI, EDA &amp; DAX (6 pts · 22h)</span>
+              <span><b>D6</b> ML, DL, PLN &amp; IA (8 pts · 56h)</span>
+              <span><b>D7</b> Gov, LGPD &amp; Seg. (6 pts · 26h)</span>
+              <span><b>D8</b> Decisão, Projetos &amp; Púb. (6 pts · 38h)</span>
+            </div>
+          </div>
+        </div>
+      </details>
+    `;
+  }
+
   function renderSchedule() {
     if (activeExam === 'sync') return;
+    renderBacenLegend();
     const data = getExamData(activeExam);
     const container = document.getElementById('phases-container');
     const nextBlockId = getNextBlockId(activeExam);
@@ -1095,6 +1163,21 @@
       }
     });
 
+    const simHead = document.getElementById('simulados-heading');
+    if (simHead) {
+      simHead.textContent =
+        activeExam === 'bacen'
+          ? `${data.simuladosMeta.length} Simulados FGV + 8 Apostas Discursivas Auditadas`
+          : `${data.simuladosMeta.length} Simulados + 4 Estudos de Caso (+ Inédito Final)`;
+    }
+    const worstHead = document.getElementById('worst-heading');
+    if (worstHead) {
+      worstHead.textContent =
+        activeExam === 'bacen'
+          ? '🎯 Diagnóstico do Simulado 5 Completo — Suas 3 Piores Matérias (<65%) para Ataque Cirúrgico (Bloco 72)'
+          : '🎯 Diagnóstico Simulado 4 — Suas 3 Piores Matérias (<65%) para Ataque Cirúrgico (Bloco 34)';
+    }
+
     const container = document.getElementById('simulados-container');
     container.innerHTML = data.simuladosMeta
       .map(sim => {
@@ -1238,16 +1321,23 @@
       })
       .join('');
 
+    const getHonestBucket = s => {
+      if (s.origem_dado === 'SEM_HISTORICO_FGV' || Number(s.questoes_auditadas) === 0) return 'N';
+      if (s.topico_emergente_edital) return 'E';
+      return String(s.curva || 'C').toUpperCase();
+    };
+
     const q = raioxSearchQuery.trim().toLowerCase();
     const filteredDiscs = discs
       .filter(d => raioxDisciplineFilter === 'all' || d.codigo === raioxDisciplineFilter)
       .map(d => {
         const subs = (d.subtopicos || []).filter(s => {
-          if (raioxCurvaFilter === 'A' && s.curva !== 'A') return false;
-          if (raioxCurvaFilter === 'B' && s.curva !== 'B') return false;
-          if (raioxCurvaFilter === 'C' && s.curva !== 'C') return false;
-          if (raioxCurvaFilter === 'emergente' && !s.topico_emergente_edital) return false;
-          if (raioxCurvaFilter === 'sem_historico' && s.origem_dado !== 'SEM_HISTORICO_FGV') return false;
+          const b = getHonestBucket(s);
+          if (raioxCurvaFilter === 'A' && b !== 'A') return false;
+          if (raioxCurvaFilter === 'B' && b !== 'B') return false;
+          if (raioxCurvaFilter === 'C' && b !== 'C') return false;
+          if (raioxCurvaFilter === 'emergente' && b !== 'E') return false;
+          if (raioxCurvaFilter === 'sem_historico' && b !== 'N') return false;
           if (q) {
             const hay = `${d.codigo} ${d.nome} ${s.nome} ${s.como_fgv_cobra}`.toLowerCase();
             if (!hay.includes(q)) return false;
@@ -1267,32 +1357,33 @@
             .map(d => {
               const rows = d.subtopicos
                 .map(s => {
-                  const c = String(s.curva || 'C').toUpperCase();
-                  const cLabel = c === 'A' ? '🔥 Curva A' : c === 'B' ? '⚡ Curva B' : '📌 Curva C';
-                  const emergBadge = s.topico_emergente_edital
-                    ? '<span class="emergente-tag">✨ Emergente</span>'
-                    : '';
-                  const semHistBadge =
-                    s.origem_dado === 'SEM_HISTORICO_FGV'
-                      ? '<span class="raiox-nohist-tag">Sem histórico FGV</span>'
-                      : '';
+                  const b = getHonestBucket(s);
+                  const cLabel =
+                    b === 'A'
+                      ? '🔥 Curva A (FGV)'
+                      : b === 'B'
+                        ? '⚡ Curva B (FGV)'
+                        : b === 'C'
+                          ? '📌 Curva C (FGV)'
+                          : b === 'E'
+                            ? '✨ Emergente (FGV)'
+                            : '🆕 Novo no Edital (0q)';
+                  const barClass = b === 'A' ? 'curva-a' : b === 'B' ? 'curva-b' : b === 'E' ? 'curva-e' : b === 'N' ? 'curva-n' : 'curva-c';
                   const pctBar = Math.min(100, Math.round(Number(s.pct_disciplina) || 0));
 
                   return `
                     <div class="raiox-sub-row">
                       <div class="raiox-sub-top">
                         <div class="raiox-sub-title">
-                          <span class="curva-tag curva-${c.toLowerCase()}">${cLabel}</span>
+                          <span class="curva-tag ${barClass}">${cLabel}</span>
                           <strong>${escapeHtml(s.nome)}</strong>
-                          ${emergBadge}
-                          ${semHistBadge}
                         </div>
                         <div class="raiox-sub-stats">
                           <span class="raiox-q-chip">${s.questoes_auditadas}q</span>
                           <span class="raiox-pct-chip">${Number(s.pct_disciplina || 0).toFixed(1)}%</span>
                         </div>
                       </div>
-                      <div class="raiox-bar-track"><div class="raiox-bar-fill curva-${c.toLowerCase()}" style="width:${pctBar}%"></div></div>
+                      <div class="raiox-bar-track"><div class="raiox-bar-fill ${barClass}" style="width:${pctBar}%"></div></div>
                       <div class="raiox-fgv-how">🎯 <strong>Como a FGV cobra:</strong> ${escapeHtml(s.como_fgv_cobra)}</div>
                     </div>
                   `;
