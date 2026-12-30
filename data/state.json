@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-30T23:40:56.095Z",
+  "updatedAt": "2026-12-30T23:41:31.166Z",
   "activeExam": "sync",
   "sharedTopics": {
     "lgpd-base": {
@@ -72,6 +72,11 @@
       "done": true,
       "source": "bacen",
       "updatedAt": "2026-12-30T00:09:10.929Z"
+    },
+    "bd-sgbd-modelagem": {
+      "done": true,
+      "source": "sync",
+      "updatedAt": "2026-12-30T23:41:31.151Z"
     }
   },
   "routineDate": "2026-12-10",
@@ -457,12 +462,14 @@
       "items": {
         "w1": false,
         "w2": false,
-        "h1": false,
+        "h1": true,
         "h2": false
       },
       "studiedOn": "",
-      "itemUpdatedAt": {},
-      "updatedAt": null
+      "itemUpdatedAt": {
+        "h1": "2026-12-30T23:41:31.151Z"
+      },
+      "updatedAt": "2026-12-30T23:41:31.151Z"
     },
     "dia-23": {
       "done": false,
@@ -908,14 +915,16 @@
           "w2": false,
           "w3": false,
           "h1": false,
-          "h2": false
+          "h2": true
         },
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
         "notes": "",
-        "itemUpdatedAt": {},
-        "updatedAt": null
+        "itemUpdatedAt": {
+          "h2": "2026-12-30T23:41:31.151Z"
+        },
+        "updatedAt": "2026-12-30T23:41:31.151Z"
       },
       "bacen-06": {
         "done": false,
