@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-30T19:42:21.713Z",
+  "updatedAt": "2026-12-30T23:38:39.774Z",
   "activeExam": "bacen",
   "sharedTopics": {
     "lgpd-base": {
@@ -869,15 +869,17 @@
           "w1": false,
           "w2": false,
           "w3": false,
-          "h1": false,
+          "h1": true,
           "h2": false
         },
         "questionsDone": "",
         "questionsCorrect": "",
         "studiedOn": "",
         "notes": "",
-        "itemUpdatedAt": {},
-        "updatedAt": null
+        "itemUpdatedAt": {
+          "h1": "2026-12-30T23:38:39.709Z"
+        },
+        "updatedAt": "2026-12-30T23:38:39.709Z"
       },
       "bacen-04": {
         "done": false,
